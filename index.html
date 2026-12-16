@@ -228,7 +228,8 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 .guitar-tech-edit{border:0;background:transparent;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;line-height:1.5;padding:6px 0;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;border-radius:4px}
 .guitar-tech-edit:hover{text-decoration:underline}
 .guitar-tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(94px,calc(50% - 5px))),1fr));align-items:start;gap:9px 10px;margin:9px 0 0}
-.guitar-tech-grid>div{min-width:0;overflow-wrap:anywhere}
+.guitar-tech-item{min-width:0;overflow-wrap:anywhere;margin:0}
+.guitar-tech-pair{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
 .guitar-tech-grid dt{font-size:11px;line-height:1.35;color:var(--muted)}
 .guitar-tech-grid dd{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--text);white-space:pre-wrap}
 .guitar-tech-grid dd.tech-absent{color:var(--muted)}
@@ -322,10 +323,10 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const TECH_FIELDS=[['serial','Numero di serie'],['scale','Lunghezza scala'],['frets','Numero di tasti'],['body','Materiale corpo'],['neck','Materiale manico'],['fretboard','Materiale tastiera'],['neckProfile','Profilo manico'],['radius','Radius tastiera'],['bridge','Ponte'],['nut','Capotasto (materiale/modello)'],['gauge','Scalatura abituale']];
+const TECH_FIELDS=[['serial','Numero di serie'],['scale','Lunghezza scala'],['frets','Numero di tasti'],['fretType','Tipo di tasti'],['body','Materiale corpo'],['neck','Materiale manico'],['fretboard','Materiale tastiera'],['neckProfile','Profilo manico'],['radius','Radius tastiera'],['bridge','Ponte'],['nut','Capotasto (materiale/modello)'],['gauge','Scalatura abituale']];
 const PICKUP_FIELDS=[['pickupBridge','Pickup al ponte'],['pickupMiddle','Pickup centrale'],['pickupNeck','Pickup al manico']];
 // Maintain the original field ordering and old values for existing archive hashes.
-const TECH_STORE_KEYS=['serial','scale','frets','body','neck','fretboard','neckProfile','radius','pickups','bridge','tuning','gauge','nut'];
+const TECH_STORE_KEYS=['serial','scale','frets','body','neck','fretboard','neckProfile','radius','pickups','bridge','tuning','gauge','nut','fretType'];
 const RATING_FIELDS=[['comfort','Comodità'],['softness','Morbidezza'],['bending','Bending'],['sound','Suono'],['duration','Durata']];
 const APPEARANCE={theme:'dark',accent:'amber',cardSize:'normal'};
 function techExtras(g){
@@ -367,7 +368,7 @@ function renderDetail(title,body){$('detailNotice').hidden=true;$('detailTitle')
 function showTechnical(id){
  const g=state.chitarre.find(x=>x.id===id);if(!g)return;
  const t=g.tecnica||{},i=g.intervalli||{};
- const fields=TECH_FIELDS.map(([key,label])=>field(label,input('tech_'+key,t[key]||'','text','maxlength="200"'))).join('');
+ const fields=TECH_FIELDS.map(([key,label])=>field(label,input('tech_'+key,t[key]||'','text','maxlength="200"'+(key==='fretType'?' placeholder="Es. Medium Jumbo, Jumbo, Vintage"':'')))).join('');
  const pickups=PICKUP_FIELDS.map(([key,label])=>'<div class="pickup-row"><div class="pickup-model">'+field(label,input('tech_'+key,t[key]||'','text','maxlength="200" placeholder="Marca e modello"'+(t[key+'Absent']?' disabled':'')))+'</div><label class="pickup-absent"><input type="checkbox" name="tech_'+key+'Absent" data-pickup-absent '+(t[key+'Absent']?'checked':'')+'><span>Non presente</span></label></div>').join('');
  const legacy=(t.pickups||t.tuning)?'<details class="legacy-tech"><summary>Dati della scheda precedente</summary><p class="notice">Questi dati non vengono eliminati. Puoi trasferire i pickup nelle singole posizioni e cancellare le voci precedenti quando vuoi.</p><div class="tech-grid">'+(t.pickups?field('Pickup (voce precedente)',input('tech_pickups',t.pickups,'text','maxlength="200"')):'')+(t.tuning?field('Accordatura (voce precedente)',input('tech_tuning',t.tuning,'text','maxlength="200"')):'')+'</div></details>':'';
  renderDetail('Scheda tecnica · '+g.modello,'<form id="techForm"><div class="tech-grid">'+fields+'</div><div class="detail-section"><h3>Pickup</h3><div class="pickup-grid">'+pickups+'</div></div>'+legacy+'<div class="detail-section"><h3>Intervalli cambio corde</h3><p class="notice">Lascia entrambi i campi vuoti per utilizzare le soglie generali ('+state.settings.warn+' / '+state.settings.late+' giorni).</p><div class="tech-grid">'+field('Attenzione (giorni)',input('warn',i.warn??'','number','min="1" max="3649" step="1" placeholder="'+state.settings.warn+'"'))+field('Sostituzione (giorni)',input('late',i.late??'','number','min="2" max="3650" step="1" placeholder="'+state.settings.late+'"'))+'</div></div><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button class="btn" type="submit">Salva scheda</button></div></form>');
@@ -456,13 +457,18 @@ function toggleGuitarDescription(button){
 // Read-only card view; the existing technical editor remains the source of truth.
 function guitarTechnicalCard(g){
  const t=g.tecnica||{},rows=[];
- const add=(label,value,absent=false)=>{const v=String(value??'').trim();if(v)rows.push('<div><dt>'+esc(label)+'</dt><dd'+(absent?' class="tech-absent"':'')+'>'+esc(v)+'</dd></div>')};
- for(const [key,label] of TECH_FIELDS)add(label,t[key]);
+ const spec=(label,value,absent=false)=>{const v=String(value??'').trim();return v?'<dl class="guitar-tech-item"><dt>'+esc(label)+'</dt><dd'+(absent?' class="tech-absent"':'')+'>'+esc(v)+'</dd></dl>':''};
+ const add=(label,value,absent=false)=>{const item=spec(label,value,absent);if(item)rows.push(item)};
+ for(const [key,label] of TECH_FIELDS){
+  if(key==='frets'){const count=spec(label,t.frets),type=spec('Tipo di tasti',t.fretType);if(count&&type)rows.push('<div class="guitar-tech-pair">'+count+type+'</div>');else if(count||type)rows.push(count||type);continue}
+  if(key==='fretType')continue;
+  add(label,t[key]);
+ }
  for(const [key,label] of PICKUP_FIELDS){const absent=t[key+'Absent']===true;add(label,absent?'Non presente':t[key],absent)}
  // Preserve visibility of any data entered with earlier releases.
  add('Pickup (voce precedente)',t.pickups);add('Accordatura (voce precedente)',t.tuning);
  if(g.intervalli){add('Attenzione corde',g.intervalli.warn+' giorni');add('Sostituzione corde',g.intervalli.late+' giorni')}
- return '<section class="guitar-tech-card"><div class="guitar-tech-head"><h3>Scheda tecnica</h3><button type="button" class="guitar-tech-edit" data-action="technical-guitar" data-id="'+esc(g.id)+'" aria-label="Modifica scheda tecnica di '+esc(g.modello)+'"><span aria-hidden="true">✎</span> Modifica</button></div>'+(rows.length?'<dl class="guitar-tech-grid">'+rows.join('')+'</dl>':'<p class="guitar-tech-empty">Nessun dato tecnico registrato.</p>')+'</section>'
+ return '<section class="guitar-tech-card"><div class="guitar-tech-head"><h3>Scheda tecnica</h3><button type="button" class="guitar-tech-edit" data-action="technical-guitar" data-id="'+esc(g.id)+'" aria-label="Modifica scheda tecnica di '+esc(g.modello)+'"><span aria-hidden="true">✎</span> Modifica</button></div>'+(rows.length?'<div class="guitar-tech-grid">'+rows.join('')+'</div>':'<p class="guitar-tech-empty">Nessun dato tecnico registrato.</p>')+'</section>'
 }
 function renderGuitars(){$('guitarSort').value=state.settings.guitarSort;let q=$('guitarSearch').value.toLowerCase(), gs=orderedGuitars().filter(g=>(g.modello+' '+g.anno+' '+g.note+' '+Object.values(g.tecnica||{}).join(' ')).toLowerCase().includes(q));$('guitarCards').innerHTML=gs.length?gs.map((g,i)=>'<article class="panel instrument">'+photo(g.foto,'♫')+'<div class="instrumentbody"><h2>'+esc(g.modello)+'</h2><p class="muted">'+esc(g.anno||'Anno non indicato')+esc(addedLabel(g))+'</p>'+guitarTechnicalCard(g)+'<div class="guitar-description"><h3>Descrizione e note</h3><p class="guitar-note" id="guitar-note-'+i+'">'+esc(g.note||'Nessuna descrizione')+'</p><button type="button" class="note-toggle" data-note-toggle aria-expanded="false" aria-controls="guitar-note-'+i+'" hidden>Mostra altro</button></div><div>'+status(currentChange(g)?.data,g)+'</div><div>'+reviewSummary(reviewsFor('guitar',g.id))+'</div><div class="inline"><button type="button" class="iconbtn" data-action="reviews-guitar" data-id="'+esc(g.id)+'">Valutazioni</button><button class="iconbtn" data-action="edit-guitar" data-id="'+esc(g.id)+'">Modifica</button><button class="iconbtn" data-action="maintenance" data-id="'+esc(g.id)+'">Storico</button><button class="iconbtn" data-action="delete-guitar" data-id="'+esc(g.id)+'">Elimina</button></div></div></article>').join(''):empty(q?'Nessun risultato.':'Nessuna chitarra. Aggiungi il tuo primo strumento.');syncGuitarDescriptions()}
 function renderStrings(){$('stringSort').value=state.settings.stringSort;let q=$('stringSearch').value.toLowerCase(), ss=orderedStrings().filter(s=>s.marca.toLowerCase().includes(q));$('stringCards').innerHTML=ss.length?ss.map(s=>'<article class="panel instrument">'+photo(s.foto,'≋')+'<div class="instrumentbody"><h2>'+esc(s.marca)+'</h2><p class="muted">'+state.cambi.filter(c=>c.stringId===s.id).length+' cambi associati'+esc(addedLabel(s))+'</p><div>'+reviewSummary(reviewsFor('string',s.id))+'</div><div class="inline"><button type="button" class="iconbtn" data-action="reviews-string" data-id="'+esc(s.id)+'">Valutazioni</button><button class="iconbtn" data-action="edit-string" data-id="'+esc(s.id)+'">Modifica</button><button class="iconbtn" data-action="delete-string" data-id="'+esc(s.id)+'">Elimina</button></div></div></article>').join(''):empty(q?'Nessun risultato.':'Nessuna muta registrata.')}
