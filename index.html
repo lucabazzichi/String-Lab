@@ -251,12 +251,25 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 .guitar-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:auto;align-self:stretch}
 .guitar-actions .iconbtn{width:100%;min-width:0;min-height:34px;text-align:center;padding:7px 5px;white-space:normal;overflow-wrap:anywhere}
 @media(pointer:coarse){.guitar-actions .iconbtn,.guitar-tech-toggle{min-height:44px}}
+
+/* Only the navigation item changes on phone-width screens. */
+@media(max-width:500px){
+ aside nav{gap:2px;align-items:center}
+ aside nav button{min-height:44px;flex:1 0 auto;padding:0 3px;justify-content:center;gap:0}
+ aside nav button[data-page="settings"]{flex:0 0 44px;width:44px;height:44px;padding:0}
+ aside nav button[data-page="settings"] .settings-nav-label{display:none}
+ aside nav button[data-page="settings"] .navicon{display:block;width:auto;font-size:21px;line-height:1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Symbol",sans-serif}
+ aside nav button:focus-visible{outline-offset:-3px}
+}
+@media(max-width:350px){
+ aside nav button{font-size:11px;padding-inline:1px}
+}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside><div class="brand"><div class="mark"><i></i><i></i><i></i><i></i><i></i></div><div>StringLab<small>STRUMENTI · CORDE · MANUTENZIONE</small></div></div>
-<nav aria-label="Navigazione"><button data-page="home" class="active" aria-current="page"><span class="navicon">⌂</span>Panoramica</button><button data-page="guitars"><span class="navicon">♫</span>Chitarre</button><button data-page="strings"><span class="navicon">≋</span>Corde</button><button data-page="changes"><span class="navicon">↻</span>Cambi corde</button><button data-page="settings"><span class="navicon">⚙</span>Impostazioni</button></nav>
+<nav aria-label="Navigazione"><button data-page="home" class="active" aria-current="page"><span class="navicon">⌂</span>Panoramica</button><button data-page="guitars"><span class="navicon">♫</span>Chitarre</button><button data-page="strings"><span class="navicon">≋</span>Corde</button><button data-page="changes"><span class="navicon">↻</span>Cambi corde</button><button type="button" data-page="settings" aria-label="Impostazioni"><span class="navicon" aria-hidden="true">⚙&#xFE0E;</span><span class="settings-nav-label">Impostazioni</span></button></nav>
 <div class="asidefoot"><strong id="cloudSide">● Archivio locale</strong><br><span id="cloudSideDetail">I dati restano nel browser.</span><br>Esporta periodicamente un backup.</div></aside>
 <main><header><div><div class="eyebrow">StringLab / Registro strumenti</div><h1 id="pageTitle">Panoramica</h1><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
 <section id="home" class="page active">
