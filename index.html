@@ -219,6 +219,23 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 .legacy-tech summary{cursor:pointer;font-weight:600}
 .legacy-tech[open] .notice{margin:8px 0}
 @media(max-width:440px){.pickup-row{align-items:stretch;flex-direction:column;gap:4px}.pickup-absent{min-height:28px;align-self:flex-end}}
+
+/* Always-visible technical specifications in the instrument card. */
+#guitarCards{align-items:start}
+.guitar-tech-card{min-width:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 12px}
+.guitar-tech-head{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.guitar-tech-head h3{font-size:14px;color:var(--text);font-weight:700}
+.guitar-tech-edit{border:0;background:transparent;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;line-height:1.5;padding:6px 0;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;border-radius:4px}
+.guitar-tech-edit:hover{text-decoration:underline}
+.guitar-tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(94px,calc(50% - 5px))),1fr));align-items:start;gap:9px 10px;margin:9px 0 0}
+.guitar-tech-grid>div{min-width:0;overflow-wrap:anywhere}
+.guitar-tech-grid dt{font-size:11px;line-height:1.35;color:var(--muted)}
+.guitar-tech-grid dd{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--text);white-space:pre-wrap}
+.guitar-tech-grid dd.tech-absent{color:var(--muted)}
+.guitar-tech-empty{font-size:12px;color:var(--muted);margin:7px 0 0}
+.guitar-description h3{color:var(--muted);font-size:12px;font-weight:600;margin-bottom:4px}
+@media(max-width:500px){#guitarCards{grid-template-columns:minmax(0,1fr)}}
+@media(pointer:coarse){.guitar-tech-edit{min-height:44px}}
 </style>
 </head>
 <body>
@@ -436,7 +453,18 @@ function toggleGuitarDescription(button){
   button.setAttribute('aria-expanded',String(expanded));
   button.textContent=expanded?'Mostra meno':'Mostra altro';
 }
-function renderGuitars(){$('guitarSort').value=state.settings.guitarSort;let q=$('guitarSearch').value.toLowerCase(), gs=orderedGuitars().filter(g=>(g.modello+' '+g.anno+' '+g.note+' '+Object.values(g.tecnica||{}).join(' ')).toLowerCase().includes(q));$('guitarCards').innerHTML=gs.length?gs.map((g,i)=>'<article class="panel instrument">'+photo(g.foto,'♫')+'<div class="instrumentbody"><h2>'+esc(g.modello)+'</h2><p class="muted">'+esc(g.anno||'Anno non indicato')+esc(addedLabel(g))+'</p><div class="guitar-description"><p class="guitar-note" id="guitar-note-'+i+'">'+esc(g.note||'Nessuna descrizione')+'</p><button type="button" class="note-toggle" data-note-toggle aria-expanded="false" aria-controls="guitar-note-'+i+'" hidden>Mostra altro</button></div><div>'+status(currentChange(g)?.data,g)+'</div><div>'+reviewSummary(reviewsFor('guitar',g.id))+'</div><div class="inline"><button type="button" class="iconbtn" data-action="technical-guitar" data-id="'+esc(g.id)+'">Scheda tecnica</button><button type="button" class="iconbtn" data-action="reviews-guitar" data-id="'+esc(g.id)+'">Valutazioni</button><button class="iconbtn" data-action="edit-guitar" data-id="'+esc(g.id)+'">Modifica</button><button class="iconbtn" data-action="maintenance" data-id="'+esc(g.id)+'">Storico</button><button class="iconbtn" data-action="delete-guitar" data-id="'+esc(g.id)+'">Elimina</button></div></div></article>').join(''):empty(q?'Nessun risultato.':'Nessuna chitarra. Aggiungi il tuo primo strumento.');syncGuitarDescriptions()}
+// Read-only card view; the existing technical editor remains the source of truth.
+function guitarTechnicalCard(g){
+ const t=g.tecnica||{},rows=[];
+ const add=(label,value,absent=false)=>{const v=String(value??'').trim();if(v)rows.push('<div><dt>'+esc(label)+'</dt><dd'+(absent?' class="tech-absent"':'')+'>'+esc(v)+'</dd></div>')};
+ for(const [key,label] of TECH_FIELDS)add(label,t[key]);
+ for(const [key,label] of PICKUP_FIELDS){const absent=t[key+'Absent']===true;add(label,absent?'Non presente':t[key],absent)}
+ // Preserve visibility of any data entered with earlier releases.
+ add('Pickup (voce precedente)',t.pickups);add('Accordatura (voce precedente)',t.tuning);
+ if(g.intervalli){add('Attenzione corde',g.intervalli.warn+' giorni');add('Sostituzione corde',g.intervalli.late+' giorni')}
+ return '<section class="guitar-tech-card"><div class="guitar-tech-head"><h3>Scheda tecnica</h3><button type="button" class="guitar-tech-edit" data-action="technical-guitar" data-id="'+esc(g.id)+'" aria-label="Modifica scheda tecnica di '+esc(g.modello)+'"><span aria-hidden="true">✎</span> Modifica</button></div>'+(rows.length?'<dl class="guitar-tech-grid">'+rows.join('')+'</dl>':'<p class="guitar-tech-empty">Nessun dato tecnico registrato.</p>')+'</section>'
+}
+function renderGuitars(){$('guitarSort').value=state.settings.guitarSort;let q=$('guitarSearch').value.toLowerCase(), gs=orderedGuitars().filter(g=>(g.modello+' '+g.anno+' '+g.note+' '+Object.values(g.tecnica||{}).join(' ')).toLowerCase().includes(q));$('guitarCards').innerHTML=gs.length?gs.map((g,i)=>'<article class="panel instrument">'+photo(g.foto,'♫')+'<div class="instrumentbody"><h2>'+esc(g.modello)+'</h2><p class="muted">'+esc(g.anno||'Anno non indicato')+esc(addedLabel(g))+'</p>'+guitarTechnicalCard(g)+'<div class="guitar-description"><h3>Descrizione e note</h3><p class="guitar-note" id="guitar-note-'+i+'">'+esc(g.note||'Nessuna descrizione')+'</p><button type="button" class="note-toggle" data-note-toggle aria-expanded="false" aria-controls="guitar-note-'+i+'" hidden>Mostra altro</button></div><div>'+status(currentChange(g)?.data,g)+'</div><div>'+reviewSummary(reviewsFor('guitar',g.id))+'</div><div class="inline"><button type="button" class="iconbtn" data-action="reviews-guitar" data-id="'+esc(g.id)+'">Valutazioni</button><button class="iconbtn" data-action="edit-guitar" data-id="'+esc(g.id)+'">Modifica</button><button class="iconbtn" data-action="maintenance" data-id="'+esc(g.id)+'">Storico</button><button class="iconbtn" data-action="delete-guitar" data-id="'+esc(g.id)+'">Elimina</button></div></div></article>').join(''):empty(q?'Nessun risultato.':'Nessuna chitarra. Aggiungi il tuo primo strumento.');syncGuitarDescriptions()}
 function renderStrings(){$('stringSort').value=state.settings.stringSort;let q=$('stringSearch').value.toLowerCase(), ss=orderedStrings().filter(s=>s.marca.toLowerCase().includes(q));$('stringCards').innerHTML=ss.length?ss.map(s=>'<article class="panel instrument">'+photo(s.foto,'≋')+'<div class="instrumentbody"><h2>'+esc(s.marca)+'</h2><p class="muted">'+state.cambi.filter(c=>c.stringId===s.id).length+' cambi associati'+esc(addedLabel(s))+'</p><div>'+reviewSummary(reviewsFor('string',s.id))+'</div><div class="inline"><button type="button" class="iconbtn" data-action="reviews-string" data-id="'+esc(s.id)+'">Valutazioni</button><button class="iconbtn" data-action="edit-string" data-id="'+esc(s.id)+'">Modifica</button><button class="iconbtn" data-action="delete-string" data-id="'+esc(s.id)+'">Elimina</button></div></div></article>').join(''):empty(q?'Nessun risultato.':'Nessuna muta registrata.')}
 function groups(){let m=new Map();for(let c of sorted()){let k=gname(c);if(!m.has(k))m.set(k,new Map());let v=m.get(k),s=sname(c);v.set(s,(v.get(s)||0)+1)}return m}
 function renderChanges(){let q=$('changeSearch').value.toLowerCase(),id=$('changeFilter').value;let rows=sorted().filter(c=>(!id||c.guitarId===id)&&(gname(c)+' '+sname(c)+' '+c.intervento+' '+(c.valutazione?.note||'')+' '+c.data).toLowerCase().includes(q));$('changeTable').innerHTML=table(rows,true);let m=groups();$('categoryChart').innerHTML=m.size?[...m].map(([g,v])=>'<div class="categoryline"><label title="'+esc(g)+'">'+esc(g)+'</label><div class="dots">'+[...v].map(([s,n])=>'<span class="dot">'+esc(s)+' · '+n+'</span>').join('')+'</div></div>').join(''):empty('Nessun dato per il grafico.')}
