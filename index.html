@@ -112,13 +112,38 @@ header h1{margin-bottom:4px}
 .note-toggle:hover{background:transparent;text-decoration:underline;color:var(--accent)}
 
 .note-toggle[hidden]{display:none!important}
+
+/* Dashboard string status — instrument thumbnail beside the name. */
+.status-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.status-row:last-child{border-bottom:0}
+.status-thumb{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--raised);font-size:22px;color:var(--accent)}
+.status-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.status-info{flex:1;min-width:0}
+.status-info strong,.status-info .muted{display:block;overflow-wrap:anywhere}
+.status-info .muted{font-size:12px;margin-top:3px}
+.status-row>.status{flex-shrink:0;white-space:nowrap}
+@media(max-width:440px){.status-row{gap:9px}.status-thumb{width:40px;height:40px;flex-basis:40px}.status-row>.status{font-size:10px;padding:4px 7px}}
+/* Private optional cloud settings, visually consistent with the local archive. */
+.cloud-panel{grid-column:1/-1}
+.cloud-panel [hidden]{display:none!important}
+.cloud-status{padding:10px 12px;border:1px solid var(--line);background:var(--raised);border-radius:8px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.cloud-status.cloud-good{color:var(--good);border-color:#315645}
+.cloud-status.cloud-bad{color:#ffd2a5;border-color:#86592b}
+.cloud-section{margin-top:16px;display:grid;gap:10px}
+.cloud-section textarea{min-height:110px;font:12px/1.5 ui-monospace,SFMono-Regular,monospace}
+.cloud-login{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cloud-login .inline{grid-column:1/-1}
+.cloud-choice{border:1px solid #86592b;background:#2d241d;border-radius:8px;padding:14px}
+.cloud-panel .field{min-width:0}
+.cloud-panel .backup-meta{margin:0}
+@media(max-width:650px){.cloud-login{grid-template-columns:1fr}.cloud-panel .inline{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside><div class="brand"><div class="mark"><i></i><i></i><i></i><i></i><i></i></div><div>StringLab<small>STRUMENTI · CORDE · MANUTENZIONE</small></div></div>
 <nav aria-label="Navigazione"><button data-page="home" class="active" aria-current="page"><span class="navicon">⌂</span>Panoramica</button><button data-page="guitars"><span class="navicon">♫</span>Chitarre</button><button data-page="strings"><span class="navicon">≋</span>Corde</button><button data-page="changes"><span class="navicon">↻</span>Cambi corde</button><button data-page="settings"><span class="navicon">⚙</span>Impostazioni</button></nav>
-<div class="asidefoot"><strong>● Archivio locale</strong><br>I dati restano nel browser.<br>Esporta periodicamente un backup.</div></aside>
+<div class="asidefoot"><strong id="cloudSide">● Archivio locale</strong><br><span id="cloudSideDetail">I dati restano nel browser.</span><br>Esporta periodicamente un backup.</div></aside>
 <main><header><div><div class="eyebrow">StringLab / Registro strumenti</div><h1 id="pageTitle">Panoramica</h1><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
 <section id="home" class="page active">
 <div class="grid metrics">
@@ -139,6 +164,34 @@ header h1{margin-bottom:4px}
 <section id="changes" class="page"><div class="toptools"><div class="inline"><input type="search" class="search" id="changeSearch" placeholder="Cerca nella cronologia…"><input type="hidden" id="changeFilter" value=""></div><button class="btn" data-action="new-change">+ Registra cambio corde</button></div><div class="panel"><div class="sectionhead"><h2>Cronologia dei cambi</h2></div><div class="field picker-field change-filter"><span class="picker-title">Filtra per chitarra</span><div class="guitar-tiles" id="changeFilterTiles" role="group" aria-label="Filtra per chitarra"></div></div><div id="changeTable"></div></div><div class="panel" style="margin-top:20px"><div class="sectionhead"><h2>Mute utilizzate per chitarra</h2><button class="secondary" id="exportPDF">↓ Scarica grafico PDF</button></div><div id="categoryChart" class="categorychart"></div></div></section>
 <section id="settings" class="page">
 <div class="settings-grid">
+  <article class="panel settings-panel cloud-panel">
+    <div class="sectionhead"><div><h2>Sincronizzazione Firebase</h2><p class="muted">Collega Mac, iPhone e iPad al tuo archivio privato.</p></div><span class="setting-icon" aria-hidden="true">☁</span></div>
+    <div id="cloudStatus" class="cloud-status" role="status" aria-live="polite">Non configurato · archivio locale</div>
+    <div class="cloud-section" id="cloudConfigBox">
+      <label class="field">Configurazione Web Firebase<textarea id="cloudConfigInput" spellcheck="false" placeholder="Incolla qui il codice firebaseConfig della console Firebase"></textarea></label>
+      <p class="notice">Incolla solo la configurazione dell’app Web (incluse databaseURL e apiKey). Non inserire password o credenziali di amministrazione.</p>
+      <div class="inline"><button class="btn" type="button" id="cloudSaveConfig">Salva configurazione</button></div>
+    </div>
+    <div class="cloud-section" id="cloudLoginBox" hidden>
+      <form class="cloud-login" id="cloudLoginForm">
+        <label class="field">Email<input id="cloudEmail" type="email" autocomplete="username" required></label>
+        <label class="field">Password<input id="cloudPassword" type="password" autocomplete="current-password" required></label>
+        <div class="inline"><button type="submit" class="btn">Accedi</button></div>
+      </form>
+      <p class="notice">Utilizza l’account creato nella console Firebase. La password non viene salvata nell’archivio StringLab.</p>
+    </div>
+    <div class="cloud-section" id="cloudAccountBox" hidden>
+      <div class="backup-meta"><span class="muted">Account</span><strong id="cloudIdentity">—</strong></div>
+      <div class="backup-meta"><span class="muted">Ultima sincronizzazione</span><strong id="cloudLastSync">Mai</strong></div>
+      <div class="inline"><button class="btn" id="cloudSyncNow" type="button">Sincronizza ora</button><button class="secondary" id="cloudSignOut" type="button">Esci</button></div>
+    </div>
+    <div class="cloud-section cloud-choice" id="cloudChoice" hidden>
+      <strong>Scegli l’archivio da sincronizzare</strong><p id="cloudChoiceHint" class="notice"></p>
+      <div class="inline"><button id="cloudUseLocal" type="button" class="btn">Carica archivio locale</button><button id="cloudUseRemote" type="button" class="secondary">Usa archivio cloud</button></div>
+    </div>
+    <div class="inline" style="margin-top:12px"><button class="iconbtn" id="cloudEditConfig" type="button" hidden>Modifica configurazione</button><button class="iconbtn" id="cloudRetry" type="button">Riprova connessione</button></div>
+    <p class="notice" style="margin-top:12px">Chitarre, fotografie, mute, cambi e preferenze si sincronizzano automaticamente. I backup JSON restano locali. Prima di chiudere verifica lo stato «Sincronizzato».</p>
+  </article>
   <article class="panel settings-panel"><div class="sectionhead"><div><h2>Promemoria cambio corde</h2><p class="muted">Personalizza gli intervalli di controllo in giorni.</p></div><span class="setting-icon" aria-hidden="true">◷</span></div>
     <div class="parameter-grid"><label class="field">Soglia di attenzione (giorni)<input type="number" step="1" min="1" id="warnDays" value="180"></label><label class="field">Soglia di sostituzione (giorni)<input type="number" step="1" min="2" id="lateDays" value="365"></label></div>
     <div class="legend">
@@ -157,7 +210,7 @@ header h1{margin-bottom:4px}
     <div class="backupactions"><button class="btn" id="exportBackup">↓ Esporta JSON</button><button class="secondary" id="importBackup">↑ Importa JSON</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
     <p class="notice">L'importazione sostituisce l'archivio corrente. Esporta prima un backup se vuoi conservare i dati.</p>
   </article>
-  <article class="panel settings-panel"><div class="sectionhead"><div><h2>Archivio e dati</h2><p class="muted">I dati sono conservati nel browser utilizzato.</p></div><span class="setting-icon" aria-hidden="true">▣</span></div>
+  <article class="panel settings-panel"><div class="sectionhead"><div><h2>Archivio e dati</h2><p class="muted">Una copia dei dati è conservata nel browser utilizzato.</p></div><span class="setting-icon" aria-hidden="true">▣</span></div>
     <div class="archive-summary"><div><strong id="settingsGuitars">0</strong><small>Chitarre</small></div><div><strong id="settingsStrings">0</strong><small>Mute</small></div><div><strong id="settingsChanges">0</strong><small>Cambi</small></div></div>
     <div class="danger-zone"><div><h3>Elimina archivio</h3><p class="notice">Rimuove strumenti, mute, cronologia e preferenze.</p></div><button class="danger" id="clearData">Elimina tutti i dati</button></div>
   </article>
@@ -186,7 +239,8 @@ const orderedStrings=()=>archiveOrder(state.corde,'marca',state.settings.stringS
 function addedLabel(record){let d=createdAt(record);return d?' · Aggiunta: '+new Date(d).toLocaleDateString('it-IT'):''}
 function normalized(raw){if(!raw||!['chitarre','corde','cambi'].every(k=>Array.isArray(raw[k])))throw Error('Formato backup non valido.');const s=blank();const strs=(v)=>typeof v==='string'?v:String(v??'');let seen=new Set();const id=o=>{let i=strs(o.id)||uid();while(seen.has(i))i=uid();seen.add(i);return i};for(const g of raw.chitarre){if(!g||typeof g!=='object'||!strs(g.modello).trim())throw Error('Chitarra non valida nel backup.');s.chitarre.push({id:id(g),modello:strs(g.modello),anno:strs(g.anno),note:strs(g.note),foto:safePhoto(g.foto),createdAt:createdAt(g)})}seen=new Set();for(const c of raw.corde){if(!c||typeof c!=='object'||!strs(c.marca).trim())throw Error('Muta non valida nel backup.');s.corde.push({id:id(c),marca:strs(c.marca),foto:safePhoto(c.foto),createdAt:createdAt(c)})}seen=new Set();for(const c of raw.cambi){if(!c||typeof c!=='object'||!strs(c.modello).trim()||!strs(c.marca).trim()||!goodDate(c.data))throw Error('Cambio non valido nel backup.');const g=s.chitarre.find(x=>x.id===strs(c.guitarId))||s.chitarre.find(x=>x.modello===c.modello), st=s.corde.find(x=>x.id===strs(c.stringId))||s.corde.find(x=>x.marca===c.marca);s.cambi.push({id:id(c),guitarId:g?.id||strs(c.guitarId),stringId:st?.id||strs(c.stringId),modello:strs(c.modello),marca:strs(c.marca),intervento:strs(c.intervento),data:c.data,fotoChitarra:safePhoto(c.fotoChitarra===undefined?g?.foto:c.fotoChitarra),fotoCorda:safePhoto(c.fotoCorda===undefined?st?.foto:c.fotoCorda)})}if(raw.metadata?.dataBackup&&!isNaN(Date.parse(raw.metadata.dataBackup)))s.metadata.dataBackup=raw.metadata.dataBackup;let w=Number(raw.settings?.warn),l=Number(raw.settings?.late);if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w)s.settings={...s.settings,warn:w,late:l};let recent=Number(raw.settings?.recent);if([4,6,8,10].includes(recent))s.settings.recent=recent;if(typeof raw.settings?.clock==='boolean')s.settings.clock=raw.settings.clock;for(let key of ['guitarSort','stringSort'])if(SORT_MODES.includes(raw.settings?.[key]))s.settings[key]=raw.settings[key];return s}
 function storageCopy(next){let gs=new Map(next.chitarre.map(g=>[g.id,g.foto])),ss=new Map(next.corde.map(c=>[c.id,c.foto]));return {...next,cambi:next.cambi.map(c=>{let v={...c};if(c.fotoChitarra&&c.fotoChitarra===gs.get(c.guitarId))delete v.fotoChitarra;if(c.fotoCorda&&c.fotoCorda===ss.get(c.stringId))delete v.fotoCorda;return v})}}
-function save(next=state){try{localStorage.setItem(KEY,JSON.stringify(storageCopy(next)));state=next;return true}catch(e){notify('Impossibile salvare: spazio o archiviazione del browser non disponibile. Esporta un backup.');return false}}
+let cloudSaveHook=null;
+function save(next=state,fromCloud=false){try{localStorage.setItem(KEY,JSON.stringify(storageCopy(next)));state=next}catch(e){notify('Impossibile salvare: spazio o archiviazione del browser non disponibile. Esporta un backup.');return false}if(!fromCloud&&cloudSaveHook)try{cloudSaveHook()}catch(e){console.error(e)}return true}
 function commit(fn){let n=JSON.parse(JSON.stringify(state));fn(n);if(save(n)){render();return true}return false}
 function notify(msg){if($('editor').open){$('editorNotice').textContent=msg;$('editorNotice').hidden=false;return}$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4300)}
 try{let stored=localStorage.getItem(KEY);if(stored)state=normalized(JSON.parse(stored));}catch(e){setTimeout(()=>notify('Archivio non leggibile o archiviazione locale non disponibile.'),100)}
@@ -206,7 +260,7 @@ function updatePicker(id,value){let el=$(id);if(!el)return;el.value=value;let ti
 function guitarRadio(items,val,item){let a=items.map(g=>({id:g.id,n:g.modello}));if(item&&!items.some(g=>g.id===val))a.push({id:'__archived',n:item.modello+' (archiviata)'});return '<fieldset class="guitar-fieldset"><legend>Chitarra</legend><div class="guitar-tiles radio-tiles">'+a.map(g=>'<label class="guitar-radio"><input type="radio" name="guitarId" value="'+esc(g.id)+'" required '+(g.id===val||(g.id==='__archived'&&item&&!items.some(x=>x.id===val))?'checked':'')+'><span>'+esc(g.n)+'</span></label>').join('')+'</div></fieldset>'}
 function maintenance(which){let id=$(which).value;let g=state.chitarre.find(x=>x.id===id);$(which+'Result').innerHTML=g?table(related(g),true):empty('Seleziona una chitarra per visualizzare gli interventi.')}
 function counts(){let m=new Map();state.cambi.forEach(c=>{let k=gname(c);m.set(k,(m.get(k)||0)+1)});return [...m.entries()]}
-function render(){ $('metricG').textContent=state.chitarre.length;$('metricC').textContent=state.cambi.length;$('metricB').textContent=state.metadata.dataBackup?new Date(state.metadata.dataBackup).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'Mai eseguito';$('recentHeading').textContent='Ultimi '+state.settings.recent+' cambi corde';$('recent').innerHTML=table(sorted().slice(0,state.settings.recent));let cnt=counts(),max=Math.max(1,...cnt.map(x=>x[1]));$('homeChart').innerHTML=cnt.length?cnt.map(([k,n])=>'<div class="barrow"><span title="'+esc(k)+'">'+esc(k)+'</span><div class="track"><div class="fill" style="width:'+n/max*100+'%"></div></div><strong>'+n+'</strong></div>').join(''):empty('Il grafico apparirà dopo il primo cambio corde.');$('statusList').innerHTML=state.chitarre.length?state.chitarre.map(g=>{let c=related(g)[0];return '<div class="inline" style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>'+esc(g.modello)+'</strong><div class="push">'+status(c?.data)+'</div><div class="muted" style="width:100%">'+(c?esc(sname(c))+' · '+fmt(c.data):'Nessuna registrazione')+'</div></div>'}).join(''):empty('Aggiungi il tuo primo strumento.');$('warnDays').value=state.settings.warn;$('lateDays').value=state.settings.late;$('recentCount').value=String(state.settings.recent);$('showClock').checked=state.settings.clock;$('clock').hidden=!state.settings.clock;$('settingsBackup').textContent=$('metricB').textContent;$('settingsGuitars').textContent=state.chitarre.length;$('settingsStrings').textContent=state.corde.length;$('settingsChanges').textContent=state.cambi.length;updateLegend();for(const id of ['maintenanceHome','maintenanceGuitars']){options($(id),orderedGuitars(),'Scegli uno strumento','modello');maintenance(id)}options($('changeFilter'),orderedGuitars(),'Tutte le chitarre','modello');renderGuitars();renderStrings();renderChanges();$('exportPDF').disabled=!state.cambi.length}
+function render(){ $('metricG').textContent=state.chitarre.length;$('metricC').textContent=state.cambi.length;$('metricB').textContent=state.metadata.dataBackup?new Date(state.metadata.dataBackup).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'Mai eseguito';$('recentHeading').textContent='Ultimi '+state.settings.recent+' cambi corde';$('recent').innerHTML=table(sorted().slice(0,state.settings.recent));let cnt=counts(),max=Math.max(1,...cnt.map(x=>x[1]));$('homeChart').innerHTML=cnt.length?cnt.map(([k,n])=>'<div class="barrow"><span title="'+esc(k)+'">'+esc(k)+'</span><div class="track"><div class="fill" style="width:'+n/max*100+'%"></div></div><strong>'+n+'</strong></div>').join(''):empty('Il grafico apparirà dopo il primo cambio corde.');$('statusList').innerHTML=state.chitarre.length?state.chitarre.map(g=>{let c=related(g)[0];return '<div class="status-row"><div class="status-thumb" aria-hidden="true">'+(safePhoto(g.foto)?'<img alt="" src="'+esc(g.foto)+'">':'♫')+'</div><div class="status-info"><strong>'+esc(g.modello)+'</strong><div class="muted">'+(c?esc(sname(c))+' · '+fmt(c.data):'Nessuna registrazione')+'</div></div>'+status(c?.data)+'</div>'}).join(''):empty('Aggiungi il tuo primo strumento.');$('warnDays').value=state.settings.warn;$('lateDays').value=state.settings.late;$('recentCount').value=String(state.settings.recent);$('showClock').checked=state.settings.clock;$('clock').hidden=!state.settings.clock;$('settingsBackup').textContent=$('metricB').textContent;$('settingsGuitars').textContent=state.chitarre.length;$('settingsStrings').textContent=state.corde.length;$('settingsChanges').textContent=state.cambi.length;updateLegend();for(const id of ['maintenanceHome','maintenanceGuitars']){options($(id),orderedGuitars(),'Scegli uno strumento','modello');maintenance(id)}options($('changeFilter'),orderedGuitars(),'Tutte le chitarre','modello');renderGuitars();renderStrings();renderChanges();$('exportPDF').disabled=!state.cambi.length}
 // Only show the disclosure control if the description exceeds its three-line preview.
 function syncGuitarDescriptions(){
   for(const box of $('guitarCards').querySelectorAll('.guitar-description')){
@@ -260,8 +314,8 @@ for(let key of ['guitarSort','stringSort'])$(key).addEventListener('change',()=>
 for(let id of ['maintenanceHome','maintenanceGuitars'])$(id).addEventListener('change',()=>maintenance(id));$('guitarSearch').addEventListener('input',renderGuitars);window.addEventListener('resize',syncGuitarDescriptions);$('stringSearch').addEventListener('input',renderStrings);$('changeSearch').addEventListener('input',renderChanges);$('changeFilter').addEventListener('change',renderChanges);
 function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('exportBackup').onclick=()=>{let n=JSON.parse(JSON.stringify(state));n.metadata.dataBackup=new Date().toISOString();download(new Blob([JSON.stringify(n,null,2)],{type:'application/json'}),'backup-totale.json');if(save(n)){render();notify('Backup esportato.')}};
-$('importBackup').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let n=normalized(JSON.parse(await f.text()));if(!confirm('Importare '+n.chitarre.length+' chitarre, '+n.corde.length+' mute e '+n.cambi.length+' cambi? Il backup sostituirà l’archivio attuale.'))return;n.metadata.dataBackup=n.metadata.dataBackup||new Date().toISOString();if(save(n)){render();notify('Backup importato.')}}catch(err){notify('Importazione non riuscita: '+err.message)}};
-$('clearData').onclick=()=>{if(confirm('Eliminare definitivamente tutte le chitarre, corde e cambi? Esporta prima un backup se vuoi conservare i dati.')){if(save(blank())){render();notify('Archivio svuotato.')}}};
+$('importBackup').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let n=normalized(JSON.parse(await f.text()));if(!confirm('Importare '+n.chitarre.length+' chitarre, '+n.corde.length+' mute e '+n.cambi.length+' cambi? Il backup sostituirà l’archivio attuale e, se collegato, verrà sincronizzato anche nel cloud.'))return;n.metadata.dataBackup=n.metadata.dataBackup||new Date().toISOString();if(save(n)){render();notify('Backup importato.')}}catch(err){notify('Importazione non riuscita: '+err.message)}};
+$('clearData').onclick=()=>{if(confirm('Eliminare definitivamente tutte le chitarre, corde e cambi? Se il cloud è collegato, l’eliminazione verrà sincronizzata anche sugli altri dispositivi. Esporta prima un backup.')){if(save(blank())){render();notify('Archivio svuotato.')}}};
 function updateLegend(){let w=Number($('warnDays').value),l=Number($('lateDays').value);let valid=Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w;$('legendGreen').textContent=valid?'0–'+w+' giorni':'—';$('legendYellow').textContent=valid?(w+1)+'–'+l+' giorni':'—';$('legendRed').textContent=valid?'Oltre '+l+' giorni':'—'}
 $('warnDays').addEventListener('input',updateLegend);$('lateDays').addEventListener('input',updateLegend);
 $('saveThreshold').onclick=()=>{let w=Number($('warnDays').value),l=Number($('lateDays').value),r=Number($('recentCount').value),c=$('showClock').checked;if(!Number.isInteger(w)||!Number.isInteger(l)||w<1||l<=w||![4,6,8,10].includes(r)){notify('Inserisci soglie valide: la seconda deve essere maggiore della prima.');return}if(commit(s=>s.settings={...s.settings,warn:w,late:l,recent:r,clock:c}))notify('Impostazioni salvate.')};
@@ -270,5 +324,140 @@ $('resetSettings').onclick=()=>{if(confirm('Ripristinare le sole preferenze? Chi
 function pdfBytes(){const ascii=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,'?').replace(/[\\()]/g,'\\$&');let rows=[];for(let [g,ms] of groups())for(let [s,n] of ms)rows.push([g,s,n]);let chunks=[];for(let i=0;i<rows.length;i+=15)chunks.push(rows.slice(i,i+15));if(!chunks.length)chunks=[[]];let objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];let kids=[];const tx=(x,y,t,size=11)=>'BT /F1 '+size+' Tf '+x+' '+y+' Td ('+ascii(t)+') Tj ET\n';let max=Math.max(1,...rows.map(r=>r[2]));chunks.forEach((chunk,i)=>{let content='0.14 0.12 0.11 rg\n'+tx(36,550,'StringLab - Mute utilizzate per chitarra',22)+tx(36,528,'Grafico dei cambi corde - '+today()+' | Pagina '+(i+1)+'/'+chunks.length,10)+tx(36,497,'Chitarra',11)+tx(220,497,'Muta',11)+tx(435,497,'Numero di cambi',11);chunk.forEach((r,j)=>{let y=470-j*29;content+='0.14 0.12 0.11 rg\n'+tx(36,y,r[0].slice(0,28))+tx(220,y,r[1].slice(0,32))+'0.88 0.49 0.16 rg\n435 '+(y-3)+' '+(r[2]/max*315)+' 12 re f\n0.14 0.12 0.11 rg\n'+tx(765,y,r[2],11)});let p=objects.length+1,stream=p+1;kids.push(p+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents '+stream+' 0 R >>','<< /Length '+content.length+' >>\nstream\n'+content+'endstream')});objects[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';let pdf='%PDF-1.4\n',offset=[0];objects.forEach((obj,i)=>{offset.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'});let pos=pdf.length;pdf+='xref\n0 '+offset.length+'\n0000000000 65535 f \n'+offset.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+pos+'\n%%EOF\n';return pdf}
 $('exportPDF').onclick=()=>{download(new Blob([pdfBytes()],{type:'application/pdf'}),'grafico_chitarre.pdf');notify('Grafico PDF esportato.')};
 function clock(){$('clock').textContent=new Date().toLocaleString('it-IT',{dateStyle:'full',timeStyle:'short'})}clock();setInterval(clock,30000);render();
+// StringLab Cloud (Realtime Database) — private per-account archive, never overwrite a divergent copy silently.
+const CLOUD_CFG='stringlab.rtdb.config.v1', CLOUD_META='stringlab.rtdb.sync.v1', CLOUD_SDK='13.5.1', CLOUD_MAX=8000000;
+const CLOUD_DEFAULT={"apiKey":"AIzaSyAclEzCBrlLjDF07_FzVZhywQQucVlj-RI","authDomain":"stringlab-31ad8.firebaseapp.com","databaseURL":"https://stringlab-31ad8-default-rtdb.europe-west1.firebasedatabase.app","projectId":"stringlab-31ad8","storageBucket":"stringlab-31ad8.firebasestorage.app","messagingSenderId":"298814493863","appId":"1:298814493863:web:781462c1567e353b223782","measurementId":"G-5LM9C4FHD9"};
+let cloudConfig=null,cloudMeta={owner:'',rev:'',hash:'',lastSync:null};
+let cloudApi=null,cloudUser=null,cloudRef=null,cloudRemote=null,cloudReady=false,cloudConnected=false,cloudBusy=false,cloudStarting=false,cloudProblem='',cloudConflict=false,cloudTimer,cloudGeneration=0,cloudUnsub=[],cloudConfigOpen=false;
+function cloudLocal(key,fallback){try{let x=localStorage.getItem(key);return x?JSON.parse(x):fallback}catch(e){return fallback}}
+function cloudParseConfig(raw){
+ let source=String(raw||'').trim(),obj;try{obj=JSON.parse(source)}catch(e){obj={};for(const k of ['apiKey','authDomain','databaseURL','projectId','appId','storageBucket','messagingSenderId','measurementId']){let m=source.match(new RegExp('(?:^|[\\s,{])["\\\']?'+k+'["\\\']?\\s*:\\s*["\\\']([^"\\\']+)["\\\']','m'));if(m)obj[k]=m[1]}}
+ let c={};for(const k of ['apiKey','authDomain','databaseURL','projectId','appId','storageBucket','messagingSenderId','measurementId'])if(typeof obj?.[k]==='string'&&obj[k].trim())c[k]=obj[k].trim();
+ if(!c.apiKey||!c.authDomain||!c.databaseURL||!c.projectId||!c.appId)throw Error('Configurazione incompleta: occorrono apiKey, authDomain, databaseURL, projectId e appId.');
+ if(!/^[a-z0-9][a-z0-9-]{2,62}$/.test(c.projectId)||!/^[-a-z0-9.]+\.firebaseapp\.com$/i.test(c.authDomain)||!/^https:\/\/[a-z0-9-]+(?:\.firebaseio\.com|\.(?:europe-west1|asia-southeast1)\.firebasedatabase\.app)\/?$/i.test(c.databaseURL))throw Error('Controlla il dominio e il databaseURL ufficiali di Firebase.');
+ c.databaseURL=c.databaseURL.replace(/\/$/,'');return c
+}
+function cloudPayload(s=state){let a=storageCopy(s);return JSON.stringify({chitarre:a.chitarre,corde:a.corde,cambi:a.cambi,settings:a.settings})}
+function cloudHash(s){let a=2166136261,b=5381;for(let i=0;i<s.length;i++){let c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return s.length+'-'+(a>>>0).toString(16)+'-'+(b>>>0).toString(16)}
+function cloudOwner(){return cloudUser&&cloudConfig?cloudConfig.databaseURL+'/'+cloudUser.uid:''}
+function cloudBound(){return !!cloudMeta.owner&&cloudMeta.owner===cloudOwner()}
+function cloudDirty(){return cloudBound()&&cloudHash(cloudPayload())!==cloudMeta.hash}
+function cloudHasData(s=state){return !!(s.chitarre.length||s.corde.length||s.cambi.length)}
+function cloudRead(raw){
+ if(raw===null)return null;
+ if(!raw||raw.schema!==1||typeof raw.rev!=='string'||!raw.rev||typeof raw.payload!=='string'||raw.payload.length>CLOUD_MAX)throw Error('Dati cloud non riconosciuti. Nessun archivio locale è stato modificato.');
+ let parsed=JSON.parse(raw.payload);
+ if(!parsed||!['chitarre','corde','cambi'].every(k=>Array.isArray(parsed[k])))throw Error('Archivio cloud non valido.');
+ let next=normalized(parsed);return {rev:raw.rev,archive:next,payload:cloudPayload(next),hash:cloudHash(cloudPayload(next))}
+}
+function cloudMetaSave(){try{localStorage.setItem(CLOUD_META,JSON.stringify(cloudMeta));return true}catch(e){cloudProblem='Impossibile salvare lo stato di sincronizzazione. Esporta un backup.';return false}}
+function cloudSetBase(rev,hash){cloudMeta={owner:cloudOwner(),rev,hash,lastSync:new Date().toISOString()};return cloudMetaSave()}
+function cloudError(e){const code=String(e?.code||'').toLowerCase();if(code.includes('permission')||code.includes('denied'))return 'Accesso negato: verifica UID e regole del database Firebase.';if(code.includes('invalid-credential')||code.includes('wrong-password')||code.includes('user-not-found')||code.includes('invalid-login'))return 'Email o password non corretti.';if(code.includes('operation-not-allowed'))return 'Abilita Email/Password in Authentication.';return String(e?.message||e||'Problema di connessione.').slice(0,350)}
+function cloudRender(){
+ let configured=!!cloudConfig,linked=cloudBound(),dirty=cloudDirty(),mode='';
+ if(cloudProblem)mode=cloudProblem;else if(cloudStarting)mode='Caricamento Firebase…';else if(!configured)mode='Non configurato · archivio locale';else if(!cloudUser)mode='Accedi per sincronizzare';else if(!cloudConnected)mode='Offline · dati conservati nel dispositivo';else if(!cloudReady)mode='Controllo dell’archivio cloud…';else if(cloudBusy)mode='Sincronizzazione in corso…';else if(cloudConflict)mode='Conflitto: entrambe le versioni sono conservate. Scegli quale usare.';else if(!linked)mode='Scegli quale archivio usare per il primo collegamento.';else if(dirty)mode='Modifiche da sincronizzare';else mode='Sincronizzato';
+ $('cloudStatus').textContent=mode;$('cloudStatus').className='cloud-status '+(cloudProblem||cloudConflict?'cloud-bad':linked&&cloudConnected&&!dirty&&!cloudBusy?'cloud-good':'');
+ $('cloudConfigBox').hidden=configured&&!cloudConfigOpen;$('cloudEditConfig').hidden=!configured;
+ $('cloudLoginBox').hidden=!configured||!!cloudUser;$('cloudAccountBox').hidden=!cloudUser;
+ $('cloudChoice').hidden=!(cloudUser&&cloudReady&&cloudConnected&&(!linked||cloudConflict));
+ $('cloudChoiceHint').textContent=cloudRemote?'Il cloud contiene '+cloudRemote.archive.chitarre.length+' chitarre, '+cloudRemote.archive.corde.length+' mute e '+cloudRemote.archive.cambi.length+' cambi. Conserva un backup prima di sostituire una delle copie.':'Il cloud non contiene ancora un archivio. Carica i dati da questo dispositivo.';
+ $('cloudUseRemote').hidden=!cloudRemote;$('cloudUseRemote').disabled=cloudBusy||!cloudConnected;$('cloudUseLocal').disabled=cloudBusy||!cloudConnected;
+ $('cloudUseLocal').textContent=cloudRemote?'Usa archivio di questo dispositivo':'Carica archivio locale';
+ $('cloudIdentity').textContent=cloudUser?.email||'—';$('cloudLastSync').textContent=cloudMeta.lastSync&&linked?new Date(cloudMeta.lastSync).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'Mai';
+ $('cloudSyncNow').disabled=cloudBusy||!cloudConnected||!cloudReady;$('cloudSignOut').disabled=cloudBusy;$('cloudSaveConfig').disabled=cloudBusy||cloudStarting;
+ $('cloudSide').textContent=linked?(cloudConflict?'● Cloud · conflitto':cloudConnected?(dirty||cloudBusy?'● Cloud · in attesa':'● Cloud connesso'):'● Cloud · offline'):'● Archivio locale';
+ $('cloudSideDetail').textContent=linked?'Le modifiche vengono sincronizzate quando online.':'I dati restano nel browser.';
+}
+function cloudSchedule(){clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudReconcile,450)}
+function cloudLocalSaved(){if(cloudConfig){cloudRender();cloudSchedule()}}
+function cloudApplyRemote(remote){
+ if(!remote)return false;
+ let data={...remote.archive,metadata:{...state.metadata}};
+ if(!save(data,true))throw Error('Spazio locale insufficiente: i dati cloud sono intatti. Esporta un backup e libera spazio.');
+ cloudSetBase(remote.rev,cloudHash(cloudPayload()));cloudConflict=false;render();return true
+}
+function cloudReconcile(){
+ if(!cloudConnected||!cloudReady||!cloudUser||cloudBusy){cloudRender();return}
+ if(cloudProblem){cloudRender();return}
+ if(!cloudBound()){cloudConflict=false;cloudRender();return}
+ let hash=cloudHash(cloudPayload()),dirty=hash!==cloudMeta.hash,remote=cloudRemote;
+ if(remote&&hash===remote.hash){if(remote.rev!==cloudMeta.rev||dirty)cloudSetBase(remote.rev,hash);cloudConflict=false;cloudRender();return}
+ if(!remote){cloudConflict=true;cloudRender();return}
+ if(remote.rev!==cloudMeta.rev){
+   if(dirty){cloudConflict=true;cloudRender();return}
+   // Do not change data under an open editing dialog. Closing or saving it triggers reconciliation.
+   if($('editor').open){cloudRender();return}
+   try{cloudApplyRemote(remote)}catch(e){cloudProblem=cloudError(e)}cloudRender();return
+ }
+ cloudConflict=false;if(dirty){cloudWrite(remote.rev);return}cloudRender()
+}
+async function cloudWrite(expected){
+ if(!cloudUser||!cloudRef||!cloudConnected||cloudBusy||!cloudReady)return;
+ let generation=cloudGeneration,sent=cloudPayload(),hash=cloudHash(sent),rev=uid(),ref=cloudRef;
+ if(new TextEncoder().encode(sent).length>CLOUD_MAX){cloudProblem='Archivio troppo grande per la sincronizzazione. Esporta il backup e riduci le foto.';cloudRender();return}
+ cloudBusy=true;cloudConflict=false;cloudProblem='';cloudRender();
+ try{
+   let db=cloudApi.dbm, result=await db.runTransaction(ref,current=>{
+     if((current?.rev||null)!==expected)return undefined;
+     return {schema:1,rev,payload:sent,updatedAt:db.serverTimestamp()}
+   },{applyLocally:false});
+   if(generation!==cloudGeneration)return;
+   let remote=cloudRead(result.snapshot.val());
+   if(result.committed){
+     cloudSetBase(rev,hash);
+     // The listener may have observed a newer remote revision while the transaction was finishing.
+     if(!cloudRemote||cloudRemote.rev===expected||cloudRemote.rev===rev)cloudRemote=remote;
+   }else{cloudRemote=remote;cloudConflict=true;}
+ }catch(e){if(generation===cloudGeneration)cloudProblem=cloudError(e)}
+ finally{if(generation===cloudGeneration){cloudBusy=false;cloudRender();if(!cloudProblem&&!cloudConflict)cloudSchedule()}}
+}
+function cloudChoose(mode){
+ if(!cloudUser||!cloudConnected||!cloudReady||cloudBusy)return;
+ cloudProblem='';
+ if(mode==='cloud'){
+   if(!cloudRemote)return;
+   if(cloudHash(cloudPayload())!==cloudRemote.hash&&cloudHasData()&&!confirm('Sostituire l’archivio di questo dispositivo con quello cloud? Esporta prima un backup JSON.'))return;
+   try{cloudApplyRemote(cloudRemote)}catch(e){cloudProblem=cloudError(e)}cloudRender();return
+ }
+ if(cloudRemote&&cloudHash(cloudPayload())!==cloudRemote.hash&&!confirm('Sostituire l’archivio cloud con quello di questo dispositivo? Gli altri dispositivi riceveranno questa versione. Esporta prima entrambi i backup.'))return;
+ if(cloudRemote&&cloudHash(cloudPayload())===cloudRemote.hash){cloudSetBase(cloudRemote.rev,cloudRemote.hash);cloudConflict=false;cloudRender();return}
+ cloudWrite(cloudRemote?.rev||null)
+}
+function cloudDetach(){for(const stop of cloudUnsub){try{stop()}catch(e){}}cloudUnsub=[];cloudRef=null;cloudRemote=null;cloudReady=false;cloudConnected=false;cloudConflict=false;cloudBusy=false;clearTimeout(cloudTimer)}
+function cloudAttach(user){
+ cloudGeneration++;cloudDetach();cloudUser=user;cloudProblem='';
+ if(!user){cloudRender();return}
+ let db=cloudApi.dbm,gen=cloudGeneration;cloudRef=db.ref(cloudApi.db,'users/'+user.uid+'/archive');
+ cloudUnsub.push(db.onValue(db.ref(cloudApi.db,'.info/connected'),s=>{if(gen!==cloudGeneration)return;cloudConnected=s.val()===true;if(cloudConnected){cloudProblem='';cloudSchedule()}cloudRender()}));
+ cloudUnsub.push(db.onValue(cloudRef,s=>{if(gen!==cloudGeneration)return;try{cloudRemote=cloudRead(s.val());cloudReady=true;cloudProblem='';cloudRender();cloudSchedule()}catch(e){cloudReady=false;cloudProblem=cloudError(e);cloudRender()}},e=>{if(gen!==cloudGeneration)return;cloudReady=false;cloudProblem=cloudError(e);cloudRender()}));
+ cloudRender()
+}
+async function cloudInit(){
+ if(!cloudConfig||cloudApi||cloudStarting)return;cloudStarting=true;cloudProblem='';cloudRender();
+ try{
+   const root='https://www.gstatic.com/firebasejs/'+CLOUD_SDK+'/';
+   const [app,auth,dbm]=await Promise.all([import(root+'firebase-app.js'),import(root+'firebase-auth.js'),import(root+'firebase-database.js')]);
+   let instance=app.initializeApp(cloudConfig,'StringLab'),a=auth.getAuth(instance),db=dbm.getDatabase(instance);
+   cloudApi={auth,a,dbm,db};auth.onAuthStateChanged(a,cloudAttach,e=>{cloudProblem=cloudError(e);cloudRender()});
+ }catch(e){cloudProblem='Firebase non disponibile: '+cloudError(e)}finally{cloudStarting=false;cloudRender()}
+}
+function cloudInstall(){
+ cloudSaveHook=cloudLocalSaved;
+ let c=cloudLocal(CLOUD_CFG,CLOUD_DEFAULT);try{cloudConfig=cloudParseConfig(JSON.stringify(c||CLOUD_DEFAULT))}catch(e){cloudConfig=cloudParseConfig(JSON.stringify(CLOUD_DEFAULT))}
+ let m=cloudLocal(CLOUD_META,null);if(m&&typeof m.owner==='string'&&typeof m.rev==='string'&&typeof m.hash==='string')cloudMeta=m;
+ if(cloudConfig)$('cloudConfigInput').value=JSON.stringify(cloudConfig,null,2);
+ $('cloudSaveConfig').onclick=()=>{try{let next=cloudParseConfig($('cloudConfigInput').value);if(cloudConfig&&JSON.stringify(next)!==JSON.stringify(cloudConfig)&&!confirm('Cambiare progetto Firebase? L’archivio locale resterà sul dispositivo.'))return;localStorage.setItem(CLOUD_CFG,JSON.stringify(next));if(cloudApi){location.reload();return}cloudConfig=next;cloudConfigOpen=false;cloudInit();cloudRender()}catch(e){cloudProblem=cloudError(e);cloudRender()}};
+ $('cloudEditConfig').onclick=()=>{cloudConfigOpen=!cloudConfigOpen;cloudRender()};
+ $('cloudLoginForm').addEventListener('submit',async e=>{e.preventDefault();if(!cloudApi)await cloudInit();if(!cloudApi)return;try{cloudProblem='';await cloudApi.auth.signInWithEmailAndPassword(cloudApi.a,$('cloudEmail').value.trim(),$('cloudPassword').value);$('cloudPassword').value=''}catch(e){cloudProblem=cloudError(e);cloudRender()}});
+ $('cloudSignOut').onclick=async()=>{if(cloudDirty()&&!confirm('Ci sono modifiche da inviare. Uscire comunque? Restano sul dispositivo.'))return;try{await cloudApi.auth.signOut(cloudApi.a)}catch(e){cloudProblem=cloudError(e);cloudRender()}};
+ $('cloudUseLocal').onclick=()=>cloudChoose('local');$('cloudUseRemote').onclick=()=>cloudChoose('cloud');
+ $('cloudSyncNow').onclick=()=>{cloudProblem='';cloudReconcile()};$('cloudRetry').onclick=()=>{cloudProblem='';if(!cloudApi)cloudInit();else if(cloudUser)cloudAttach(cloudUser);else cloudRender()};
+ $('editor').addEventListener('close',cloudSchedule);
+ window.addEventListener('online',()=>{if(!cloudApi&&cloudConfig)cloudInit();else cloudSchedule()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudSchedule()});
+ cloudRender();if(cloudConfig)cloudInit()
+}
+cloudInstall();
+
 </script>
 </body></html>

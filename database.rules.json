@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        "archive": {
+          ".read": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI'",
+          ".write": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI' && newData.exists()",
+          ".validate": "newData.hasChildren(['schema','rev','payload','updatedAt'])",
+          "schema": {
+            ".validate": "newData.isNumber() && newData.val() === 1"
+          },
+          "rev": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+          },
+          "payload": {
+            ".validate": "newData.isString() && newData.val().length <= 8000000"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
