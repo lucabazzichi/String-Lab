@@ -1,4 +1,4 @@
-STRINGLAB 1.5.3 — SCHEDE TECNICHE, VALUTAZIONI E BACKUP CLOUD
+STRINGLAB 1.5.4 — SCHEDE TECNICHE, VALUTAZIONI E BACKUP CLOUD
 
 PRIMA DELL'AGGIORNAMENTO: esporta un JSON dall'app e attendi Sincronizzato.
 Solo se non hai ancora pubblicato le regole 1.5.0, aggiorna le regole in Firebase Realtime Database > Rules con il file personalizzato
@@ -30,3 +30,5 @@ Versione 1.5.1 — scheda tecnica: pickup distinti al ponte, centrale e al manic
 Versione 1.5.2 — scheda tecnica sempre visibile sopra Descrizione e note, con matita Modifica. Vengono mostrati tutti i dati compilati, i pickup esplicitamente non presenti e gli intervalli individuali configurati. I campi vuoti non occupano spazio. Su schermi stretti le chitarre sono disposte una per riga per migliorare la leggibilità. Nessuna modifica all’archivio, alla sincronizzazione o alle regole Firebase rispetto alla 1.5.1.
 
 Versione 1.5.3 — aggiunto Tipo di tasti accanto a Numero di tasti (testo libero, es. Medium Jumbo, Jumbo, Vintage). Il nuovo dato è facoltativo e incluso nell’archivio locale, nell’esportazione e nella sincronizzazione. Aggiorna tutti i dispositivi prima di salvare il nuovo campo. Non occorre cambiare le regole Firebase.
+
+Versione 1.5.4 — schede Chitarre allineate per riga, tre righe tecniche iniziali (fino a sei caratteristiche) e Mostra altro/Mostra meno con sfumatura, indipendente dalla descrizione. I testi tecnici lunghi si leggono per intero espandendo la scheda. I quattro pulsanti sono ordinati in due colonne su due righe. Espandere una scheda aumenta temporaneamente l’altezza della sua riga per mantenere l’allineamento; su iPhone le schede restano una per riga. I dati e le regole Firebase non cambiano.
