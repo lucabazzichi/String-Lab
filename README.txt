@@ -1,4 +1,4 @@
-STRINGLAB 1.2 – aggiornamento Safari
+STRINGLAB 1.3.2 – aggiornamento Safari
 
 1. Prima di aggiornare, esporta un backup JSON da Impostazioni in StringLab.
 2. Estrai questo archivio ZIP sul Mac.
@@ -10,8 +10,18 @@ STRINGLAB 1.2 – aggiornamento Safari
 6. Su iPhone/iPad: apri la pagina in Safari, Condividi > Aggiungi alla schermata Home.
 7. I dati restano locali al browser/app. Se l'app web installata non mostra i dati, importa il backup JSON.
 
-Il limite di ogni nuovo file immagine è 1 MB (1.048.576 byte).
+Il limite di ogni nuovo file immagine è 1,5 MB (1.572.864 byte).
 L'app ottimizza le immagini caricabili per ridurre lo spazio occupato. HEIC/HEIF funzionano solo
 se la versione del browser li decodifica; altrimenti esporta la foto come JPEG/PNG.
 Il cestino nell'anteprima elimina la foto dopo aver salvato l'elemento.
 Le selezioni delle chitarre sono ora riquadri, senza menu a tendina.
+
+Novità: ordinamento indipendente per nome e data di aggiunta, in entrambi i versi.
+Le date precedenti sono ricavate dall’identificativo quando disponibile; altrimenti viene mantenuto l’ordine originale di registrazione.
+
+AGGIORNAMENTO ICONE SAFARI
+Caricare tutti i file del pacchetto nella radice di String-Lab insieme a index.html.
+Controllare direttamente https://lucabazzichi.github.io/String-Lab/stringlab-touch-v14.png
+e https://lucabazzichi.github.io/String-Lab/stringlab-favicon-v14.ico.
+Se l'icona precedente resta nei Preferiti, ricaricare il sito e rimuovere soltanto il vecchio segnalibro,
+poi aggiungerlo di nuovo. Non cancellare i dati dei siti web, che includono l'archivio locale StringLab.
