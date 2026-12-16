@@ -207,6 +207,18 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 :root[data-theme="light"] .toast,:root[data-theme="light"] .cloud-choice,:root[data-theme="light"] .editor-notice{background:#f7e9d8;color:#74400b}
 :root[data-theme="light"] .cloud-status.cloud-bad{color:#884509}
 
+
+/* Distinguish an unfilled pickup position from a position that does not exist. */
+.pickup-grid{display:grid;gap:8px}
+.pickup-row{display:flex;align-items:end;gap:12px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-deep);min-width:0}
+.pickup-model{flex:1;min-width:0}
+.pickup-model input:disabled{opacity:.5;cursor:not-allowed}
+.pickup-absent{display:flex;align-items:center;gap:7px;flex-shrink:0;min-height:40px;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer}
+.pickup-absent input{width:17px;height:17px;accent-color:var(--accent);margin:0;flex-shrink:0}
+.legacy-tech{padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+.legacy-tech summary{cursor:pointer;font-weight:600}
+.legacy-tech[open] .notice{margin:8px 0}
+@media(max-width:440px){.pickup-row{align-items:stretch;flex-direction:column;gap:4px}.pickup-absent{min-height:28px;align-self:flex-end}}
 </style>
 </head>
 <body>
@@ -293,11 +305,15 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const TECH_FIELDS=[['serial','Numero di serie'],['scale','Lunghezza scala'],['frets','Numero di tasti'],['body','Materiale corpo'],['neck','Materiale manico'],['fretboard','Materiale tastiera'],['neckProfile','Profilo manico'],['radius','Radius tastiera'],['pickups','Pickup'],['bridge','Ponte'],['tuning','Accordatura'],['gauge','Scalatura abituale']];
+const TECH_FIELDS=[['serial','Numero di serie'],['scale','Lunghezza scala'],['frets','Numero di tasti'],['body','Materiale corpo'],['neck','Materiale manico'],['fretboard','Materiale tastiera'],['neckProfile','Profilo manico'],['radius','Radius tastiera'],['bridge','Ponte'],['nut','Capotasto (materiale/modello)'],['gauge','Scalatura abituale']];
+const PICKUP_FIELDS=[['pickupBridge','Pickup al ponte'],['pickupMiddle','Pickup centrale'],['pickupNeck','Pickup al manico']];
+// Maintain the original field ordering and old values for existing archive hashes.
+const TECH_STORE_KEYS=['serial','scale','frets','body','neck','fretboard','neckProfile','radius','pickups','bridge','tuning','gauge','nut'];
 const RATING_FIELDS=[['comfort','Comodità'],['softness','Morbidezza'],['bending','Bending'],['sound','Suono'],['duration','Durata']];
 const APPEARANCE={theme:'dark',accent:'amber',cardSize:'normal'};
 function techExtras(g){
- const tech={};for(const [key] of TECH_FIELDS){let v=String(g?.tecnica?.[key]??'').trim();if(v)tech[key]=v.slice(0,200)}
+ const tech={};for(const key of TECH_STORE_KEYS){let v=String(g?.tecnica?.[key]??'').trim();if(v)tech[key]=v.slice(0,200)}
+ for(const [key] of PICKUP_FIELDS){if(g?.tecnica?.[key+'Absent']===true){tech[key+'Absent']=true;continue}let v=String(g?.tecnica?.[key]??'').trim();if(v)tech[key]=v.slice(0,200)}
  let w=Number(g?.intervalli?.warn),l=Number(g?.intervalli?.late),out={};
  if(Object.keys(tech).length)out.tecnica=tech;
  if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w&&l<=3650)out.intervalli={warn:w,late:l};return out
@@ -335,8 +351,11 @@ function showTechnical(id){
  const g=state.chitarre.find(x=>x.id===id);if(!g)return;
  const t=g.tecnica||{},i=g.intervalli||{};
  const fields=TECH_FIELDS.map(([key,label])=>field(label,input('tech_'+key,t[key]||'','text','maxlength="200"'))).join('');
- renderDetail('Scheda tecnica · '+g.modello,'<form id="techForm"><div class="tech-grid">'+fields+'</div><div class="detail-section"><h3>Intervalli cambio corde</h3><p class="notice">Lascia entrambi i campi vuoti per utilizzare le soglie generali ('+state.settings.warn+' / '+state.settings.late+' giorni).</p><div class="tech-grid">'+field('Attenzione (giorni)',input('warn',i.warn??'','number','min="1" max="3649" step="1" placeholder="'+state.settings.warn+'"'))+field('Sostituzione (giorni)',input('late',i.late??'','number','min="2" max="3650" step="1" placeholder="'+state.settings.late+'"'))+'</div></div><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button class="btn" type="submit">Salva scheda</button></div></form>');
- $('techForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),w=get('warn'),l=get('late');if((w||l)&&(!w||!l||!Number.isInteger(Number(w))||!Number.isInteger(Number(l))||Number(w)<1||Number(l)<=Number(w)||Number(l)>3650)){notify('Inserisci entrambe le soglie; la sostituzione deve essere successiva all’attenzione.');return}if(commit(s=>{let item=s.chitarre.find(x=>x.id===id);if(!item)return;delete item.tecnica;delete item.intervalli;Object.assign(item,techExtras({tecnica:Object.fromEntries(TECH_FIELDS.map(([k])=>[k,get('tech_'+k)])),intervalli:{warn:w,late:l}}))})){$('detailsDialog').close();notify('Scheda tecnica salvata.')}})
+ const pickups=PICKUP_FIELDS.map(([key,label])=>'<div class="pickup-row"><div class="pickup-model">'+field(label,input('tech_'+key,t[key]||'','text','maxlength="200" placeholder="Marca e modello"'+(t[key+'Absent']?' disabled':'')))+'</div><label class="pickup-absent"><input type="checkbox" name="tech_'+key+'Absent" data-pickup-absent '+(t[key+'Absent']?'checked':'')+'><span>Non presente</span></label></div>').join('');
+ const legacy=(t.pickups||t.tuning)?'<details class="legacy-tech"><summary>Dati della scheda precedente</summary><p class="notice">Questi dati non vengono eliminati. Puoi trasferire i pickup nelle singole posizioni e cancellare le voci precedenti quando vuoi.</p><div class="tech-grid">'+(t.pickups?field('Pickup (voce precedente)',input('tech_pickups',t.pickups,'text','maxlength="200"')):'')+(t.tuning?field('Accordatura (voce precedente)',input('tech_tuning',t.tuning,'text','maxlength="200"')):'')+'</div></details>':'';
+ renderDetail('Scheda tecnica · '+g.modello,'<form id="techForm"><div class="tech-grid">'+fields+'</div><div class="detail-section"><h3>Pickup</h3><div class="pickup-grid">'+pickups+'</div></div>'+legacy+'<div class="detail-section"><h3>Intervalli cambio corde</h3><p class="notice">Lascia entrambi i campi vuoti per utilizzare le soglie generali ('+state.settings.warn+' / '+state.settings.late+' giorni).</p><div class="tech-grid">'+field('Attenzione (giorni)',input('warn',i.warn??'','number','min="1" max="3649" step="1" placeholder="'+state.settings.warn+'"'))+field('Sostituzione (giorni)',input('late',i.late??'','number','min="2" max="3650" step="1" placeholder="'+state.settings.late+'"'))+'</div></div><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button class="btn" type="submit">Salva scheda</button></div></form>');
+ $('techForm').addEventListener('change',e=>{if(e.target.hasAttribute('data-pickup-absent')){let model=e.target.closest('.pickup-row').querySelector('.pickup-model input');model.disabled=e.target.checked}});
+ $('techForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),w=get('warn'),l=get('late');if((w||l)&&(!w||!l||!Number.isInteger(Number(w))||!Number.isInteger(Number(l))||Number(w)<1||Number(l)<=Number(w)||Number(l)>3650)){notify('Inserisci entrambe le soglie; la sostituzione deve essere successiva all’attenzione.');return}if(commit(s=>{let item=s.chitarre.find(x=>x.id===id);if(!item)return;delete item.tecnica;delete item.intervalli;const tech=Object.fromEntries(TECH_STORE_KEYS.map(k=>[k,get('tech_'+k)]));for(const [k] of PICKUP_FIELDS){tech[k]=get('tech_'+k);tech[k+'Absent']=fd.get('tech_'+k+'Absent')!==null}Object.assign(item,techExtras({tecnica:tech,intervalli:{warn:w,late:l}}))})){$('detailsDialog').close();notify('Scheda tecnica salvata.')}})
 }
 function showReviewEditor(id,backType='',backId=''){
  const c=state.cambi.find(x=>x.id===id);if(!c)return;

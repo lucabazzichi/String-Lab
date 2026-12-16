@@ -1,4 +1,4 @@
-STRINGLAB 1.5.0 — SCHEDE TECNICHE, VALUTAZIONI E BACKUP CLOUD
+STRINGLAB 1.5.1 — SCHEDE TECNICHE, VALUTAZIONI E BACKUP CLOUD
 
 PRIMA DELL'AGGIORNAMENTO: esporta un JSON dall'app e attendi Sincronizzato.
 Aggiorna le regole in Firebase Realtime Database > Rules con il file personalizzato
@@ -24,3 +24,5 @@ NOVITÀ
   Il ripristino sostituisce l'intero archivio, quindi esporta prima un JSON.
 - Conservazione della chiave locale e della configurazione Firebase esistenti.
 Resta il limite di 1,5 MiB per foto e il limite totale del browser.
+
+Versione 1.5.1 — scheda tecnica: pickup distinti al ponte, centrale e al manico, con casella Non presente; nuovo campo Capotasto (materiale/modello). I vecchi dati Pickup/Accordatura, se compilati, sono conservati in Dati della scheda precedente. Le regole Firebase 1.5.0 già pubblicate rimangono valide. Ricaricare la nuova versione su tutti i dispositivi prima di modificare le schede.
