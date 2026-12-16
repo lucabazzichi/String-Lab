@@ -1,4 +1,4 @@
-STRINGLAB 1.3.2 – aggiornamento Safari
+STRINGLAB 1.3.4 – aggiornamento Safari
 
 1. Prima di aggiornare, esporta un backup JSON da Impostazioni in StringLab.
 2. Estrai questo archivio ZIP sul Mac.
@@ -21,7 +21,11 @@ Le date precedenti sono ricavate dall’identificativo quando disponibile; altri
 
 AGGIORNAMENTO ICONE SAFARI
 Caricare tutti i file del pacchetto nella radice di String-Lab insieme a index.html.
-Controllare direttamente https://lucabazzichi.github.io/String-Lab/stringlab-touch-v14.png
-e https://lucabazzichi.github.io/String-Lab/stringlab-favicon-v14.ico.
+Controllare direttamente https://lucabazzichi.github.io/String-Lab/stringlab-touch-v15.png
+e https://lucabazzichi.github.io/String-Lab/stringlab-favicon-v15.ico.
 Se l'icona precedente resta nei Preferiti, ricaricare il sito e rimuovere soltanto il vecchio segnalibro,
 poi aggiungerlo di nuovo. Non cancellare i dati dei siti web, che includono l'archivio locale StringLab.
+
+Versione 1.3.3: icone con la geometria esatta del simbolo della barra laterale, senza bagliore e con colori originali. Nessun cambiamento alle funzionalità o alla chiave di archiviazione locale.
+
+Versione 1.3.4: le descrizioni delle chitarre mostrano inizialmente al massimo tre righe. Mostra altro apre il testo completo, Mostra meno lo richiude. Il tasto compare solo quando il testo supera tre righe.

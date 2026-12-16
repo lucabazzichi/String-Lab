@@ -9,12 +9,12 @@
   "theme_color": "#211f1d",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "stringlab-mark-v15-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "stringlab-mark-v14.png",
+      "src": "stringlab-mark-v15.png",
       "sizes": "512x512",
       "type": "image/png"
     }
