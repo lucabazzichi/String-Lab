@@ -1,4 +1,4 @@
-STRINGLAB 1.3.4 – aggiornamento Safari
+STRINGLAB 1.3.5 – aggiornamento Safari
 
 1. Prima di aggiornare, esporta un backup JSON da Impostazioni in StringLab.
 2. Estrai questo archivio ZIP sul Mac.
@@ -29,3 +29,5 @@ poi aggiungerlo di nuovo. Non cancellare i dati dei siti web, che includono l'ar
 Versione 1.3.3: icone con la geometria esatta del simbolo della barra laterale, senza bagliore e con colori originali. Nessun cambiamento alle funzionalità o alla chiave di archiviazione locale.
 
 Versione 1.3.4: le descrizioni delle chitarre mostrano inizialmente al massimo tre righe. Mostra altro apre il testo completo, Mostra meno lo richiude. Il tasto compare solo quando il testo supera tre righe.
+
+Versione 1.3.5: Mostra altro/Mostra meno come testo arancione a destra, senza riquadro; l’ultima riga delle descrizioni lunghe sfuma quando il testo è chiuso. L’icona pubblicata v15 è già corretta: è possibile che Safari conservi in cache il vecchio simbolo.
