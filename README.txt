@@ -1,27 +1,26 @@
-STRINGLAB 1.4.1 — FIREBASE GIÀ CONFIGURATO
+STRINGLAB 1.5.0 — SCHEDE TECNICHE, VALUTAZIONI E BACKUP CLOUD
 
-ATTENZIONE: per aggiornare il sito, prima esporta un backup JSON dalle Impostazioni.
-1. Estrai questo ZIP.
-2. Carica i file contenuti nella cartella estratta nella radice di String-Lab su GitHub.
-   Sostituisci i file esistenti senza cancellare i dati dei siti web di Safari.
-3. In Firebase: Authentication > Settings > Authorized domains, aggiungi lucabazzichi.github.io.
-4. Attendi che GitHub Pages pubblichi i nuovi file e apri il solito indirizzo.
-5. Sul Mac con l'archivio completo, Impostazioni > Sincronizzazione Firebase.
-   Accedi con l'email e la password dell'utente creato in Firebase Authentication.
-   Scegli Carica archivio locale e attendi Sincronizzato.
-6. Sul secondo dispositivo, apri lo stesso sito e accedi con lo stesso account.
-   Scegli Usa archivio cloud e verifica che compaiano strumenti, corde e cronologia.
+PRIMA DELL'AGGIORNAMENTO: esporta un JSON dall'app e attendi Sincronizzato.
+Aggiorna le regole in Firebase Realtime Database > Rules con il file personalizzato
+Regole_Firebase_StringLab_1.5.0.json fornito separatamente in chat. Premi Publish.
+Il file database.rules.json nello ZIP è solo il modello con UID segnaposto:
+NON pubblicarlo senza personalizzarlo. Il progetto Web Firebase è già configurato.
+Estrai lo ZIP e carica tutti i file su GitHub (radice del repository String-Lab).
+Attendi la pubblicazione, ricarica su tutti i dispositivi prima di apportare modifiche.
+La versione precedente non può sovrascrivere l'archivio cloud dopo la migrazione
+alla nuova struttura; può mostrare un errore finché non viene ricaricata.
 
-Non serve incollare la configurazione Firebase: è già inclusa nel codice Client.
-I dati e le password non sono nel repository GitHub. I dati sono accessibili
-soltanto al tuo utente Firebase, se hai pubblicato correttamente le regole personalizzate.
-Il file database.rules.json contiene il modello delle regole, non sostituisce quelle
-personalizzate che hai già pubblicato nella console.
-
-Le modifiche successive sono sincronizzate quando sei online. Se l'app è aperta
-ma la rete non è disponibile, le modifiche sono conservate localmente.
-Se due dispositivi cambiano l'archivio prima di aver ricevuto la modifica dell'altro,
-il programma segnala un conflitto e conserva entrambe le versioni. Esporta i backup
-e scegli esplicitamente quale usare. Non esiste una fusione automatica dei conflitti.
-Il limite totale dell'archivio locale dipende da Safari; le singole foto rimangono
-limitate a 1,5 MiB e vengono ottimizzate. I backup JSON restano consigliati.
+NOVITÀ
+- Chitarre > Scheda tecnica: campi opzionali, soglie individuali (entrambe vuote = generali).
+- Cambi corde > Valuta corde: 5 criteri facoltativi da 1 a 5, note testuali indipendenti.
+- Valutazioni disponibili sia dalla scheda Chitarre sia dalla scheda Corde; le medie
+  ignorano i criteri non compilati e sono calcolate sulle esperienze registrate.
+- Panoramica: miniatura, barra uso rispetto alla soglia temporale, giorni trascorsi/rimanenti.
+  Non è una misura dell'usura fisica reale.
+- Impostazioni > Personalizzazione: predefiniti originali. Modifiche salvate subito.
+- Impostazioni > Cronologia backup cloud: uno snapshot del primo archivio sincronizzato
+  del giorno quando l'app è aperta, collegata e online, ultimi 7 giorni con un backup.
+  Non è un servizio pianificato lato server; giorni senza accessi possono mancare.
+  Il ripristino sostituisce l'intero archivio, quindi esporta prima un JSON.
+- Conservazione della chiave locale e della configurazione Firebase esistenti.
+Resta il limite di 1,5 MiB per foto e il limite totale del browser.

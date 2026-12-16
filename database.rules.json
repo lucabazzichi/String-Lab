@@ -6,10 +6,10 @@
       "$uid": {
         "archive": {
           ".read": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI'",
-          ".write": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI' && newData.exists()",
+          ".write": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI' && newData.exists() && (!data.exists() || data.child('schema').val() !== 2 || newData.child('schema').val() === 2)",
           ".validate": "newData.hasChildren(['schema','rev','payload','updatedAt'])",
           "schema": {
-            ".validate": "newData.isNumber() && newData.val() === 1"
+            ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2)"
           },
           "rev": {
             ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
@@ -22,6 +22,55 @@
           },
           "$other": {
             ".validate": false
+          }
+        },
+        "history": {
+          "index": {
+            ".read": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI'",
+            "$date": {
+              ".write": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI' && (!data.exists() || !newData.exists())",
+              ".validate": "$date.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.hasChildren(['rev','guitars','strings','changes','updatedAt'])",
+              "rev": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+              },
+              "updatedAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              },
+              "guitars": {
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              },
+              "strings": {
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              },
+              "changes": {
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              }
+            }
+          },
+          "snapshots": {
+            "$date": {
+              ".read": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI'",
+              ".write": "auth != null && auth.uid === $uid && auth.uid === 'INSERISCI_UID_QUI' && (!data.exists() || !newData.exists())",
+              ".validate": "$date.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.hasChildren(['schema','rev','payload','updatedAt'])",
+              "schema": {
+                ".validate": "newData.isNumber() && (newData.val() === 1 || newData.val() === 2)"
+              },
+              "rev": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+              },
+              "payload": {
+                ".validate": "newData.isString() && newData.val().length <= 8000000"
+              },
+              "updatedAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
           }
         }
       }
