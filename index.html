@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-SYNTs76PfXu5HgNX7adnSDoY62zxX8g9LmWVm4gCqhM=' https://www.gstatic.com/firebasejs/13.5.1/ https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://www.gstatic.com; frame-src 'self' https://*.firebaseapp.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-uUX1iTNjHcZAwiUWYMUqnAJkvHvXmHshujx3y+LZx24=' https://www.gstatic.com/firebasejs/13.5.1/ https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://www.gstatic.com; frame-src 'self' https://*.firebaseapp.com;">
 <title>StringLab · Registro strumenti</title>
 <meta name="theme-color" content="#211f1d"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StringLab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -369,14 +369,69 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
  #categoryChart .set-group:last-child{border-bottom:0;padding-bottom:0}
  .set-title h3{font-size:1rem}
 }
+#home .service-panel{grid-column:1/-1;min-height:auto;gap:8px}
+.service-panel .sectionhead{align-items:center}
+.service-panel .sectionhead h2{flex:auto}
+.service-panel select{width:auto;max-width:min(100%,320px);min-height:42px}
+.service-list{list-style:none;padding:0;margin:0}
+.service-list li{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1.8fr);gap:10px 18px;align-items:baseline;border-top:1px solid var(--line);padding:13px 0}
+.service-list time,.service-list strong{font-size:.92rem}
+.service-list time{color:var(--muted);font-variant-numeric:tabular-nums}
+.service-list strong,.service-list li>div{min-width:0;overflow-wrap:anywhere}
+.service-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem}
+.also-changed{color:var(--accent);font-size:.82rem}
+#openHistory{align-self:flex-end;background:transparent;color:var(--accent);min-height:44px;font-weight:600;border:0;padding:6px 0}
+#openHistory:hover{text-decoration:underline}
+.activity-filter,.record-types>div{display:flex;align-items:stretch;gap:4px;padding:4px;background:var(--surface-deep);border:1px solid var(--line);border-radius:11px;max-width:100%}
+.activity-filter button,.record-types span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:7px 12px;border:0;background:transparent;color:var(--muted);font-size:.9rem;line-height:1.25;font-weight:600;border-radius:7px;flex:1}
+.activity-filter button{white-space:nowrap;flex:auto}
+.activity-filter [aria-pressed=true],.record-types input:checked+span{background:var(--accent-active);color:var(--accent-active-text);box-shadow:inset 0 0 0 1px var(--accent2)}
+.record-types{min-width:0;border:none;padding:0;margin:0}
+.record-types legend{font-weight:600;color:var(--muted);margin-bottom:7px}
+.record-types label{flex:1;display:flex;position:relative;cursor:pointer}
+.record-types input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.record-types input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+#fields #setField[hidden]{display:none!important}
+#recordInfo,#setHint{font-size:.875rem;line-height:1.4;margin:0;color:var(--muted);overflow-wrap:anywhere}
+#setHint:not(:empty){margin-top:7px;color:var(--accent)}
+#editForm:has(.record-types) .stack{gap:13px}
+#fields:has(.record-types){grid-template-columns:minmax(0,1fr)}
+.log-main .record-kind{color:var(--accent);font-size:.82rem;font-weight:600}
+.log-main p{white-space:pre-wrap}
+.log-list .service-only .log-actions{justify-content:flex-end}
+.log-list .service-only .log-date .status{color:var(--muted);background:var(--raised)}
+#changes .change-filter{padding-top:0}
+.acoustic-options{margin-top:14px}
+#settings .archive-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1450px),(min-width:721px) and (max-width:1100px){#settings .archive-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){
+ .service-list li{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:12px 0}
+ .service-list time{grid-row:1;grid-column:2;font-size:.81rem}
+ .service-list strong{grid-row:1;grid-column:1}
+ .service-list li>div{grid-column:1/-1}
+ .service-panel select{width:100%;max-width:none;font-size:1rem}
+ #openHistory{align-self:center}
+ .activity-filter{width:100%;gap:2px}
+ .activity-filter button,.record-types span{font-size:.85rem;padding:6px 4px;min-height:44px;white-space:normal}
+ .change-metric .metric-copy{flex:1 1 0%}
+ .metrics .change-metric{flex-wrap:nowrap}
+ aside nav button[data-page="settings"]{margin-left:auto}
+}
+@media(min-width:721px){aside nav button[data-page="settings"] .navicon{display:inline-block}}
+@media(max-width:350px){.activity-filter button,.record-types span{font-size:.79rem;padding:6px 2px}}
+@container(max-width:540px){
+ .log-list .service-only .log-main{grid-row:1/3}
+ .log-list .service-only .log-actions{grid-column:2;grid-row:2}
+ .log-list>li.service-only{row-gap:2px;grid-template-rows:auto 1fr}
+}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside><div class="brand"><div class="mark"><i></i><i></i><i></i><i></i><i></i></div><div>StringLab<small>STRUMENTI · CORDE · MANUTENZIONE</small></div></div>
-<nav aria-label="Navigazione"><button data-page="home" class="active" aria-current="page"><span class="navicon">⌂</span>Panoramica</button><button data-page="guitars"><span class="navicon">♫</span>Chitarre</button><button data-page="strings"><span class="navicon">≋</span>Corde</button><button data-page="changes"><span class="navicon">↻</span>Cambi corde</button><button type="button" data-page="settings" aria-label="Impostazioni"><span class="navicon" aria-hidden="true">⚙&#xFE0E;</span><span class="settings-nav-label">Impostazioni</span></button></nav>
+<nav aria-label="Navigazione"><button data-page="home" class="active" aria-current="page"><span class="navicon">⌂</span>Panoramica</button><button data-page="changes"><span class="navicon">↻</span>Cambi corde</button><button data-page="guitars"><span class="navicon">♫</span>Chitarre</button><button data-page="strings"><span class="navicon">≋</span>Corde</button><button type="button" data-page="settings" aria-label="Impostazioni"><span class="navicon" aria-hidden="true">⚙&#xFE0E;</span><span class="settings-nav-label">Impostazioni</span></button></nav>
 <div class="asidefoot"><strong id="cloudSide">● Archivio locale</strong><br><span id="cloudSideDetail">I dati restano nel browser.</span><br>Esporta periodicamente un backup.</div></aside>
-<main><header><div><div class="eyebrow">StringLab / Registro strumenti · 1.6.1</div><h1 id="pageTitle">Panoramica</h1><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
+<main><header><div><div class="eyebrow">StringLab / Registro strumenti · 1.7.0</div><h1 id="pageTitle">Panoramica</h1><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
 <div id="storageGuard" class="panel" role="alert" hidden>
  <h2>Archivio in sola lettura</h2><p id="storageText"></p>
  <div class="inline"><button class="btn" id="storageRaw" hidden>Scarica file originale</button><button class="secondary" id="storageReload" hidden>Ricarica pagina</button><button class="secondary" data-go="settings">Impostazioni</button></div>
@@ -389,20 +444,22 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 <section id="home" class="page active">
 <div class="grid metrics">
   <div class="metric"><div class="symbol">♫</div><div><strong id="metricG">0</strong><span>Chitarre registrate</span></div></div>
-  <div class="metric change-metric"><div class="symbol">↻</div><div class="metric-copy"><strong aria-live="polite" id="metricC">0</strong><span>Cambi corde totali</span></div><div class="metric-period" id="periodTotalBox"></div></div>
+  <div class="metric change-metric"><div class="symbol">↻</div><div class="metric-copy"><strong aria-live="polite" id="metricC">0</strong><span>Cambi corde totali</span></div></div>
   <div class="metric"><div class="symbol">▤</div><div><strong id="metricB" class="smallvalue">Mai eseguito</strong><span>Ultimo backup</span></div><button class="metriclink" data-go="settings" title="Gestisci backup" aria-label="Gestisci backup">›</button></div>
 </div>
 <div class="dashboard-grid">
-  <article class="panel dashboard-panel recent-panel"><div class="sectionhead"><h2 id="recentHeading">Ultimi 4 cambi corde</h2><button class="secondary" data-go="changes">Cronologia ›</button></div><div id="recent"></div></article>
-  <article class="panel dashboard-panel status-panel"><div class="sectionhead"><h2>Stato delle corde</h2><button class="btn" data-action="new-change">+ Cambio</button></div><div id="statusList"></div></article>
+  <article class="panel dashboard-panel status-panel"><div class="sectionhead"><h2>Stato delle corde</h2><button class="btn" data-action="new-change">+ Registra</button></div><div id="statusList"></div></article>
   <article class="panel dashboard-panel"><div class="sectionhead"><h2>Cambi corde per chitarra</h2><div id="periodHomeBox"></div></div><p class="range-label" id="homeRange"></p><div id="homeChart" class="chart"></div></article>
-  <article class="panel dashboard-panel"><div class="sectionhead"><h2>Manutenzione</h2></div><div class="field picker-field"><span class="picker-title">Seleziona chitarra</span><input type="hidden" id="maintenanceHome" value=""><div class="guitar-tiles" id="maintenanceHomeTiles" role="group" aria-label="Seleziona chitarra"></div></div><div id="maintenanceHomeResult" class="maintenance-result"></div></article>
+  <article class="panel dashboard-panel service-panel">
+    <div class="sectionhead"><h2>Ultime 5 manutenzioni</h2><select id="maintenanceHome" aria-label="Filtra le manutenzioni per chitarra"><option value="">Tutte le chitarre</option></select></div>
+    <div id="maintenanceHomeResult" aria-live="polite"></div><button id="openHistory" type="button">Vedi cronologia completa</button>
+  </article>
 </div>
 </section>
-<section id="guitars" class="page"><div class="toptools"><div class="archive-tools"><input type="search" class="search" id="guitarSearch" placeholder="Cerca chitarra…"><div class="kind-box" id="guitarKindBox"></div><label class="sort-control"><span>Ordina per</span><select id="guitarSort"><option value="name-asc">Nome (A–Z)</option><option value="name-desc">Nome (Z–A)</option><option value="added-desc">Aggiunte più recenti</option><option value="added-asc">Aggiunte meno recenti</option></select></label></div><button class="btn" data-action="new-guitar">+ Aggiungi chitarra</button></div><div class="grid cards" id="guitarCards"></div><div class="panel" style="margin-top:20px"><div class="sectionhead"><h2>Storico manutenzione</h2></div><div class="field picker-field"><span class="picker-title">Seleziona chitarra</span><input type="hidden" id="maintenanceGuitars" value=""><div class="guitar-tiles" id="maintenanceGuitarsTiles" role="group" aria-label="Seleziona chitarra"></div></div><div id="maintenanceGuitarsResult" style="margin-top:12px"></div></div></section>
+<section id="guitars" class="page"><div class="toptools"><div class="archive-tools"><input type="search" class="search" id="guitarSearch" placeholder="Cerca chitarra…"><div class="kind-box" id="guitarKindBox"></div><label class="sort-control"><span>Ordina per</span><select id="guitarSort"><option value="name-asc">Nome (A–Z)</option><option value="name-desc">Nome (Z–A)</option><option value="added-desc">Aggiunte più recenti</option><option value="added-asc">Aggiunte meno recenti</option></select></label></div><button class="btn" data-action="new-guitar">+ Aggiungi chitarra</button></div><div class="grid cards" id="guitarCards"></div><div class="panel" style="margin-top:20px"><div class="sectionhead"><h2>Cambi e manutenzioni</h2></div><div class="field picker-field"><span class="picker-title">Seleziona chitarra</span><input type="hidden" id="maintenanceGuitars" value=""><div class="guitar-tiles" id="maintenanceGuitarsTiles" role="group" aria-label="Seleziona chitarra"></div></div><div id="maintenanceGuitarsResult" style="margin-top:12px"></div></div></section>
 <section id="strings" class="page"><div class="toptools"><div class="archive-tools"><input type="search" class="search" id="stringSearch" placeholder="Cerca marca o scalatura…"><div class="kind-box" id="stringKindBox"></div><label class="sort-control"><span>Ordina per</span><select id="stringSort"><option value="name-asc">Nome (A–Z)</option><option value="name-desc">Nome (Z–A)</option><option value="added-desc">Aggiunte più recenti</option><option value="added-asc">Aggiunte meno recenti</option></select></label></div><button class="btn" data-action="new-string">+ Registra muta</button></div><div class="grid cards" id="stringCards"></div>
 <div class="panel strings-resources"><div class="sectionhead"><h2>Ricerca corde</h2></div><div class="shoplinks"><a href="https://www.ernieball.com/guitar-strings" target="_blank" rel="noopener noreferrer">Ernie Ball ↗</a><a href="https://www.daddario.com/products/guitar/" target="_blank" rel="noopener noreferrer">D'Addario ↗</a><a href="https://www.dogalstrings.it/" target="_blank" rel="noopener noreferrer">Dogal ↗</a><a href="https://www.elixirstrings.com/" target="_blank" rel="noopener noreferrer">Elixir ↗</a></div></div></section>
-<section id="changes" class="page"><div class="toptools"><div class="inline"><input type="search" class="search" id="changeSearch" placeholder="Cerca nella cronologia…"><input type="hidden" id="changeFilter" value=""></div><button class="btn" data-action="new-change">+ Registra cambio corde</button></div><div class="panel"><div class="sectionhead"><h2>Cronologia dei cambi</h2></div><div class="field picker-field change-filter"><span class="picker-title">Filtra per chitarra</span><div class="guitar-tiles" id="changeFilterTiles" role="group" aria-label="Filtra per chitarra"></div></div><div id="changeTable"></div></div><div class="panel" style="margin-top:20px"><div class="sectionhead"><h2>Mute utilizzate per chitarra</h2><div class="chart-tools"><div id="periodChangesBox"></div><button class="secondary" id="exportPDF">Scarica grafico PDF</button></div></div><p class="range-label" id="stringsRange"></p><div id="categoryChart" class="categorychart"></div></div></section>
+<section id="changes" class="page"><div class="toptools"><div class="inline"><input type="search" class="search" id="changeSearch" placeholder="Cerca nella cronologia…"><input type="hidden" id="changeFilter" value=""></div><button class="btn" data-action="new-change">+ Registra</button></div><div class="panel"><div class="sectionhead"><h2>Cronologia</h2><div class="activity-filter" role="group" aria-label="Tipo di registrazione"><button type="button" aria-pressed="true" data-log-filter="all">Tutto</button><button type="button" aria-pressed="false" data-log-filter="strings">Cambi corde</button><button type="button" aria-pressed="false" data-log-filter="service">Manutenzioni</button></div></div><div class="field picker-field change-filter"><span class="picker-title">Filtra per chitarra</span><div class="guitar-tiles" id="changeFilterTiles" role="group" aria-label="Filtra per chitarra"></div></div><div id="changeTable"></div></div><div class="panel" style="margin-top:20px"><div class="sectionhead"><h2>Mute utilizzate per chitarra</h2><div class="chart-tools"><div id="periodChangesBox"></div><button class="secondary" id="exportPDF">Scarica grafico PDF</button></div></div><p class="range-label" id="stringsRange"></p><div id="categoryChart" class="categorychart"></div></div></section>
 <section id="settings" class="page">
 <div class="settings-grid">
   <article class="panel settings-panel cloud-panel">
@@ -431,7 +488,7 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
       <div class="inline"><button id="cloudUseLocal" type="button" class="btn">Carica archivio locale</button><button id="cloudUseRemote" type="button" class="secondary">Usa archivio cloud</button><button id="cloudDownload" type="button" class="secondary" hidden>Scarica JSON cloud</button></div>
     </div>
     <div class="inline" style="margin-top:12px"><button class="iconbtn" id="cloudEditConfig" type="button" hidden>Modifica configurazione</button><button class="iconbtn" id="cloudRetry" type="button">Riprova connessione</button></div>
-    <p class="notice" style="margin-top:12px">Chitarre, fotografie, mute, cambi e preferenze si sincronizzano automaticamente. I backup JSON restano locali. Prima di chiudere verifica lo stato «Sincronizzato». Uscendo dall’account, la copia locale resta visibile in questo browser.</p>
+    <p class="notice" style="margin-top:12px">Chitarre, fotografie, mute, cambi, manutenzioni e preferenze si sincronizzano automaticamente. I backup JSON restano locali. Prima di chiudere verifica lo stato «Sincronizzato». Uscendo dall’account, la copia locale resta visibile in questo browser.</p>
   </article>
   <article class="panel settings-panel"><div class="sectionhead"><div><h2>Promemoria cambio corde</h2><p class="muted">Personalizza gli intervalli di controllo in giorni.</p></div><span class="setting-icon" aria-hidden="true">◷</span></div>
     <div class="parameter-grid"><label class="field">Soglia di attenzione (giorni)<input type="number" step="1" min="1" id="warnDays" value="180"></label><label class="field">Soglia di sostituzione (giorni)<input type="number" step="1" min="2" id="lateDays" value="365"></label></div>
@@ -442,7 +499,6 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
     </div><p class="notice">Le soglie indicano il tempo trascorso, non l'usura reale delle corde.</p>
   </article>
   <article class="panel settings-panel"><div class="sectionhead"><div><h2>Panoramica</h2><p class="muted">Definisci le informazioni visibili nella dashboard.</p></div><span class="setting-icon" aria-hidden="true">▦</span></div>
-    <label class="field">Numero di cambi recenti<select id="recentCount"><option value="4">4 cambi</option><option value="6">6 cambi</option><option value="8">8 cambi</option><option value="10">10 cambi</option></select></label>
     <label class="toggle-control"><span><strong>Data e orologio</strong><small>Mostra data e ora nell'intestazione.</small></span><input id="showClock" type="checkbox" checked></label>
       </article>
   <article class="panel settings-panel cloud-panel"><div class="sectionhead"><div><h2>Personalizzazione grafica</h2><p class="muted">Il tema scuro arancione è quello originale.</p></div><span class="setting-icon" aria-hidden="true">◐</span></div><div class="appearance-preview"><label class="field">Tema<select id="appearanceTheme"><option value="dark">Scuro (originale)</option><option value="light">Chiaro</option></select></label><label class="field">Colore principale<select id="appearanceAccent"><option value="amber">Arancione</option><option value="blue">Blu</option><option value="teal">Verde acqua</option><option value="purple">Viola</option></select></label><label class="field">Dimensioni schede<select id="appearanceSize"><option value="normal">Normali</option><option value="compact">Compatte</option><option value="large">Grandi</option></select></label></div><div class="inline"><button type="button" class="secondary" id="appearanceReset">Ripristina grafica originale</button></div></article>
@@ -452,11 +508,12 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
     <div class="backupactions"><button class="btn" id="exportBackup">↓ Esporta JSON</button><button class="secondary" id="importBackup">↑ Importa JSON</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
     <p class="notice">L’importazione sostituisce l’archivio corrente. Esporta prima un backup. Il JSON contiene i dati in chiaro e va custodito in un posto sicuro.</p>
   </article>
-  <article class="panel settings-panel history-panel"><div class="sectionhead"><div><h2>Cronologia backup cloud</h2><p class="muted">Una copia al giorno quando l’app è connessa, conservando gli ultimi sette backup.</p></div><span class="setting-icon" aria-hidden="true">↶</span></div><div id="historyStatus" class="cloud-status" role="status">Accedi per attivare i backup giornalieri.</div><div id="historyList" class="history-list"></div><div class="inline"><button class="secondary" id="historyRefresh" type="button">Aggiorna cronologia</button></div><p class="notice">Il ripristino sostituisce l’intero archivio sui dispositivi collegati. Scarica prima una copia JSON di quello corrente.</p></article>
+  
   <article class="panel settings-panel"><div class="sectionhead"><div><h2>Archivio e dati</h2><p class="muted">Una copia dei dati è conservata nel browser utilizzato.</p></div><span class="setting-icon" aria-hidden="true">▣</span></div>
-    <div class="archive-summary"><div><strong id="settingsGuitars">0</strong><small>Chitarre</small></div><div><strong id="settingsStrings">0</strong><small>Mute</small></div><div><strong id="settingsChanges">0</strong><small>Cambi</small></div></div>
+    <div class="archive-summary"><div><strong id="settingsGuitars">0</strong><small>Chitarre</small></div><div><strong id="settingsStrings">0</strong><small>Mute</small></div><div><strong id="settingsChanges">0</strong><small>Cambi</small></div><div><strong id="settingsServices">0</strong><small>Manutenzioni</small></div></div>
     <div class="danger-zone"><div><h3>Elimina archivio</h3><p class="notice">Svuota l’archivio corrente e le preferenze. I backup giornalieri già creati restano nella cronologia cloud.</p></div><button class="danger" id="clearData">Elimina tutti i dati</button></div>
   </article>
+  <article class="panel settings-panel history-panel"><div class="sectionhead"><div><h2>Cronologia backup cloud</h2><p class="muted">Una copia al giorno quando l’app è connessa, conservando gli ultimi sette backup.</p></div><span class="setting-icon" aria-hidden="true">↶</span></div><div id="historyStatus" class="cloud-status" role="status">Accedi per attivare i backup giornalieri.</div><div id="historyList" class="history-list"></div><div class="inline"><button class="secondary" id="historyRefresh" type="button">Aggiorna cronologia</button></div><p class="notice">Il ripristino sostituisce l’intero archivio sui dispositivi collegati. Scarica prima una copia JSON di quello corrente.</p></article>
 </div>
 </section>
 </main></div>
@@ -465,8 +522,8 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const types={guitar:{electric:'Elettrica',acoustic:'Acustica'},string:{electric:'Elettrica',acoustic:'Acustica',nylon:'Nylon'}};
-const acousticFields=[['shape','Forma della cassa','Dreadnought, Grand Auditorium…'],['back','Fondo','Palissandro, mogano…'],['sides','Fasce','Legno e costruzione'],['bracing','Incatenatura','X-bracing, V-Class…'],['cutaway','Cutaway','Assente, veneziano, fiorentino…'],['saddle','Selletta','Osso, Tusq…'],['electronics','Pickup e preamplificatore','Modello o sistema di amplificazione']];
+const types={guitar:{electric:'Elettrica',acoustic:'Acustica',classical:'Classica'},string:{electric:'Elettrica',acoustic:'Acustica',nylon:'Nylon'}};
+const acousticFields=[['shape','Forma della cassa','Dreadnought, Grand Auditorium…'],['back','Fondo','Palissandro, mogano…'],['sides','Fasce','Legno e costruzione'],['bracing','Incatenatura','X-bracing, V-Class…'],['cutaway','Cutaway','Assente, veneziano, fiorentino…'],['saddle','Selletta','Osso, Tusq…'],['electronics','Preamplificazione','Pickup o sistema di amplificazione']];
 const electricFields=[['body','Materiale corpo']];
 function categoryData(type,value){
  return typeof value==='string'&&Object.hasOwn(types[type],value)?{categoria:value}:{}
@@ -486,34 +543,116 @@ function filterSetup(){
 function techInputs(fields,t){
  return fields.map(([key,label,example])=>key==='top'?topField(t.top):field(label,input('tech_'+key,t[key]||'','text','maxlength="200"'+(example?' placeholder="'+esc(example)+'"':'')))).join('')
 }
+const recordLabels={change:'Cambio corde',maintenance:'Solo manutenzione',both:'Entrambi'};
+const isChange=c=>c.tipo!=='maintenance',isService=c=>c.tipo==='maintenance'||c.tipo==='both'||(!c.tipo&&!!c.intervento?.trim());
+const recordKind=c=>!isChange(c)?'maintenance':isService(c)?'both':'change';
+const recordName=c=>!isChange(c)?'Manutenzione':isService(c)?'Cambio e manutenzione':'Cambio corde';
+const changesOnly=()=>state.cambi.filter(isChange);
+let logFilter='all';
+function latestServices(id){
+ return sorted().filter(c=>isService(c)&&c.data<=today()&&(!id||c.guitarId===id)).slice(0,5)
+}
+function refreshHome(){
+ const select=$('maintenanceHome'),previous=select.value,gs=orderedGuitars();
+ select.innerHTML='<option value="">Tutte le chitarre</option>'+gs.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.modello)+'</option>').join('');
+ select.value=gs.some(g=>g.id===previous)?previous:'';
+ renderServiceList()
+}
+function renderServiceList(){
+ const rows=latestServices($('maintenanceHome').value);
+ $('maintenanceHomeResult').innerHTML=rows.length?'<ul class="service-list">'+rows.map(c=>'<li><time datetime="'+esc(c.data)+'">'+fmt(c.data)+'</time><strong>'+esc(gname(c))+'</strong><div><span class="service-note">'+esc(c.intervento)+'</span>'+(isChange(c)?'<span class="also-changed">Cambio corde incluso</span>':'')+'</div></li>').join('')+'</ul>':empty('Nessuna manutenzione registrata per questa selezione.')
+}
+function chooseFilter(key){
+ logFilter=key;
+ document.querySelectorAll('[data-log-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.logFilter===key)));
+ renderChanges()
+}
+function openHistory(){
+ $('changeSearch').value='';updatePicker('changeFilter',$('maintenanceHome').value);chooseFilter('all');go('changes')
+}
+const stringType=g=>({electric:'electric',acoustic:'acoustic',classical:'nylon'})[g?.categoria]||'';
+function fits(g,s){return !!stringType(g)&&s?.categoria===stringType(g)}
+function previousSet(g,date){
+ if(!g||!goodDate(date))return null;
+ const last=sorted().find(c=>isChange(c)&&c.guitarId===g.id&&c.data<=date&&c.data<=today()&&fits(g,string(c)));
+ return last?string(last):null
+}
+function serviceForm(item){
+ const kind=item?recordKind(item):!state.corde.length||page==='changes'&&logFilter==='service'?'maintenance':'change';
+ const preset=item?item.guitarId:(page==='home'?$('maintenanceHome').value:$('changeFilter').value)||(state.chitarre.length===1?state.chitarre[0].id:'');
+ const mode='<fieldset class="record-types"><legend>Tipo di registrazione</legend><div>'+Object.entries(recordLabels).map(([v,label])=>'<label><input type="radio" name="tipo" value="'+v+'" '+(v===kind?'checked':'')+'><span>'+label+'</span></label>').join('')+'</div></fieldset>';
+ return mode+guitarRadio(orderedGuitars(),preset,item)+field('Data',input('data',item?.data||today(),'date','required'))+
+ '<div id="setField">'+field('Muta di corde','<select name="stringId" aria-describedby="setHint"></select>')+'<p id="setHint" class="notice" role="status"></p></div>'+
+ field('<span id="noteLabel">Note</span>','<textarea name="intervento">'+esc(item?.intervento)+'</textarea>')+
+ '<p class="notice" id="recordInfo"></p>'
+}
+function wireService(item){
+ const form=$('editForm'),els=form.elements,menu=els.stringId;
+ let manual='';
+ function sync(){
+  const kind=els.tipo.value,solo=kind==='maintenance',service=kind!=='change';
+  $('setField').hidden=solo;els.intervento.required=service;
+  $('noteLabel').textContent=service?'Intervento effettuato (obbligatorio)':'Note (facoltative)';
+  els.intervento.placeholder=service?'Es. pulizia della tastiera, regolazione del ponte…':'Es. sensazioni dopo il cambio…';
+  $('recordInfo').textContent=solo?'Una manutenzione da sola non conta come cambio corde.':service?'Un’unica registrazione nello storico, visibile in entrambi i filtri.':'Il cambio aggiorna lo stato delle corde e i grafici.';
+  const id=els.guitarId.value,g=state.chitarre.find(x=>x.id===id),sets=orderedStrings().filter(s=>fits(g,s));
+  const keep=item&&isChange(item)&&(id==='__archived'||id===item.guitarId);
+  const legacy=keep&&!fits(g,string(item));
+  const last=keep?null:previousSet(g,els.data.value);
+  const picked=manual||(keep?(legacy?'__archived':item.stringId):last?.id)||'';
+  const emptyLabel=!id?'Seleziona prima una chitarra':!sets.length&&!legacy?'Nessuna muta compatibile':'Seleziona una muta';
+  menu.innerHTML='<option value="">'+emptyLabel+'</option>'+(legacy?'<option value="__archived">Mantieni la muta originale</option>':'')+sets.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.marca)+'</option>').join('');
+  menu.value=picked;
+  const unavailable=!sets.length&&!legacy;
+  menu.disabled=solo||unavailable;menu.required=!solo&&!unavailable;
+  $('saveEditor').disabled=!solo&&unavailable;
+  $('setHint').textContent=!id?'':picked==='__archived'?'Dato storico conservato · '+sname(item):!stringType(g)?'Assegna il tipo di chitarra in Chitarre per vedere le mute compatibili.':!sets.length?'Aggiungi o classifica una muta in Corde. Categoria richiesta per questo strumento · '+types.string[stringType(g)]:last&&!manual?'Ultima muta compatibile usata su questa chitarra. Puoi cambiarla.':''
+ }
+ menu.onchange=()=>{manual=menu.value;sync()};
+ els.data.onchange=sync;
+ form.querySelectorAll('[name="guitarId"]').forEach(r=>r.onchange=()=>{manual='';sync()});
+ form.querySelectorAll('[name="tipo"]').forEach(r=>r.onchange=sync);
+ sync()
+}
+function saveService(id,get){
+ const old=state.cambi.find(x=>x.id===id),kind=get('tipo'),solo=kind==='maintenance',note=get('intervento');
+ const g=state.chitarre.find(x=>x.id===get('guitarId')),st=state.corde.find(x=>x.id===get('stringId'));
+ const archived=old&&!guitar(old)&&get('guitarId')==='__archived';
+ if(!Object.hasOwn(recordLabels,kind)||(!g&&!archived)||!goodDate(get('data'))){notify('Controlla chitarra, tipo e data.');return false}
+ const keep=old&&isChange(old)&&(archived||g?.id===old.guitarId)&&get('stringId')==='__archived';
+ if(!solo&&!keep&&!fits(g,st)){notify('Seleziona una muta compatibile con la chitarra.');return false}
+ if(kind!=='change'&&!note){notify('Descrivi la manutenzione effettuata.');return false}
+ if(old?.valutazione){
+  if(solo){if(!confirm('Passando a sola manutenzione verrà rimossa la valutazione delle corde. Proseguire?'))return false}
+  else if(((g&&g.id!==old.guitarId)||(st&&st.id!==old.stringId))&&!confirm('Mantenere la valutazione anche con la nuova chitarra o muta?'))return false
+ }
+ const record={id:id||uid(),guitarId:g?.id||old?.guitarId||'',stringId:solo?'':st?.id||old?.stringId||'',modello:g?.modello||old.modello,marca:solo?'':st?.marca||old?.marca||'',intervento:note,data:get('data'),fotoChitarra:g?g.foto:(old?.fotoChitarra||''),fotoCorda:solo?'':st?st.foto:(old?.fotoCorda||''),...(solo?{}:ratingExtras(old)),tipo:kind};
+ const saved=commit(s=>{let i=s.cambi.findIndex(x=>x.id===id);if(i<0)s.cambi.push(record);else s.cambi[i]=record})
+ if(saved&&page==='changes'){
+  if((logFilter==='strings'&&solo)||(logFilter==='service'&&!isService(record)))chooseFilter('all');
+  if($('changeFilter').value&&$('changeFilter').value!==record.guitarId)updatePicker('changeFilter','');
+  if($('changeSearch').value&&!matchingChanges().some(c=>c.id===record.id)){$('changeSearch').value='';renderChanges()}
+ }
+ return saved
+}
+
 function changeMenu(id){
  const c=state.cambi.find(x=>x.id===id);if(!c||blocked||damaged)return;
  const d=$('changeActions');
- $('menuTitle').textContent='Cambio del '+fmt(c.data);
- $('menuInfo').textContent=gname(c)+' · '+sname(c);
+ $('menuTitle').textContent=recordName(c)+' del '+fmt(c.data);
+ $('modifyChange').textContent='Modifica';
+ $('deleteChange').textContent='Elimina';
+ $('menuInfo').textContent=gname(c)+' · '+(isChange(c)?sname(c):c.intervento);
  $('modifyChange').onclick=()=>{d.close();openEditor('change',id)};
  $('deleteChange').onclick=()=>{d.close();remove('change',id)};
  $('dismissChange').onclick=()=>d.close();
  d.showModal()
 }
 function topField(value){
- return field('<span data-top-label>Top</span>',input('tech_top',value||'','text','maxlength="200" placeholder="Es. abete massello, acero fiammato"'))
+ return field('Top (facoltativo)',input('tech_top',value||'','text','maxlength="200" placeholder="Es. abete massello, acero fiammato"'))
 }
-function requireTop(kind,value){return kind==='acoustic'&&!String(value??'').trim()}
-function wireTop(form){
- const type=form.elements.categoria,top=form.elements.tech_top;
- const sync=()=>{
-  const required=type.value==='acoustic';
-  top.required=required;
-  top.setCustomValidity(requireTop(type.value,top.value)?'Indica il Top della chitarra acustica.':'');
-  form.querySelector('[data-top-label]').textContent=required?'Top (obbligatorio)':type.value==='electric'?'Top (facoltativo)':'Top';
- };
- type.onchange=sync;top.addEventListener('input',sync);sync()
-}
-function canSaveTop(form,get){
- if(!requireTop(get('categoria'),get('tech_top')))return true;
- const top=form.elements.tech_top;top.focus();top.setCustomValidity('Indica il Top della chitarra acustica.');top.reportValidity();return false
-}
+const hollow=kind=>kind==='acoustic'||kind==='classical';
+const acousticOptions=acousticFields.filter(([k])=>['cutaway','electronics'].includes(k));
 const TECH_FIELDS=[['serial','Numero di serie'],['scale','Lunghezza scala'],['frets','Numero di tasti'],['fretType','Tipo di tasti'],['top','Top'],['nutWidth','Larghezza al capotasto','Es. 44,5 mm'],['neck','Materiale manico'],['fretboard','Materiale tastiera'],['neckProfile','Profilo manico'],['radius','Radius tastiera'],['bridge','Ponte'],['nut','Capotasto (materiale/modello)'],['gauge','Scalatura abituale']];
 const PICKUP_FIELDS=[['pickupBridge','Pickup al ponte'],['pickupMiddle','Pickup centrale'],['pickupNeck','Pickup al manico']];
 // Maintain the original field ordering and old values for existing archive hashes.
@@ -523,6 +662,7 @@ const APPEARANCE={theme:'dark',accent:'amber',cardSize:'normal'};
 function techExtras(g){
  const tech={};for(const key of TECH_STORE_KEYS){let v=String(g?.tecnica?.[key]??'').trim();if(v)tech[key]=v.slice(0,200)}
  for(const [key] of PICKUP_FIELDS){if(g?.tecnica?.[key+'Absent']===true){tech[key+'Absent']=true;continue}let v=String(g?.tecnica?.[key]??'').trim();if(v)tech[key]=v.slice(0,200)}
+ for(const [k] of acousticOptions)if(g?.tecnica?.[k+'Absent']===true){delete tech[k];tech[k+'Absent']=true}
  let w=Number(g?.intervalli?.warn),l=Number(g?.intervalli?.late),out=categoryData("guitar",g?.categoria);
  if(Object.keys(tech).length)out.tecnica=tech;
  if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w&&l<=3650)out.intervalli={warn:w,late:l};return out
@@ -541,7 +681,7 @@ function applyAppearance(){
  $('appearanceTheme').value=a.theme;$('appearanceAccent').value=a.accent;$('appearanceSize').value=a.cardSize;
 }
 function guitarThresholds(g){return g?.intervalli||{warn:state.settings.warn,late:state.settings.late}}
-function currentChange(g){let a=related(g);return a.find(c=>dayDiff(c.data)>=0)||a[0]}
+function currentChange(g){let a=related(g).filter(isChange);return a.find(c=>dayDiff(c.data)>=0)||a[0]}
 function toneForDays(d,g){let t=guitarThresholds(g);return d===null||d<0?'neutral':d>t.late?'red':d>t.warn?'yellow':'green'}
 function usageHTML(c,g){
  const days=dayDiff(c?.data);if(days===null||days<0)return '';
@@ -552,7 +692,7 @@ function usageHTML(c,g){
 function ratingValues(c){return RATING_FIELDS.map(([k])=>Number(c?.valutazione?.[k])).filter(n=>Number.isInteger(n)&&n>=1&&n<=5)}
 function ratingAverage(c){let a=ratingValues(c);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null}
 function reviewFormat(n){return n===null||!Number.isFinite(n)?'—':n.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})+'/5'}
-function reviewsFor(type,id){return sorted().filter(c=>(type==='guitar'?c.guitarId:c.stringId)===id)}
+function reviewsFor(type,id){return sorted().filter(c=>isChange(c)&&(type==='guitar'?c.guitarId:c.stringId)===id)}
 function reviewStats(changes){let rated=changes.filter(c=>c.valutazione&&Object.keys(c.valutazione).length),a=rated.map(ratingAverage).filter(n=>n!==null);return {count:rated.length,avg:a.length?a.reduce((x,y)=>x+y,0)/a.length:null}}
 function reviewSummary(changes){let r=reviewStats(changes);return '<span class="review-summary">'+(r.count? (r.avg===null?'Solo note':'<span class="rating-star">★</span> '+reviewFormat(r.avg))+' · '+r.count+' '+(r.count===1?'valutazione':'valutazioni'):'Nessuna valutazione')+'</span>'}
 function renderDetail(title,body){$('detailNotice').hidden=true;$('detailTitle').textContent=title;$('detailBody').innerHTML=body;if(!$('detailsDialog').open)$('detailsDialog').showModal();updateReadOnly()}
@@ -560,17 +700,17 @@ function showTechnical(id){
  const g=state.chitarre.find(x=>x.id===id);if(!g)return;
  const t=g.tecnica||{},i=g.intervalli||{};
  const fields=techInputs(TECH_FIELDS.map(x=>x[0]==='fretType'?[...x,'Es. Medium Jumbo, Jumbo, Vintage']:x),t);
- const pickups=PICKUP_FIELDS.map(([key,label])=>'<div class="pickup-row"><div class="pickup-model">'+field(label,input('tech_'+key,t[key]||'','text','maxlength="200" placeholder="Marca e modello"'+(t[key+'Absent']?' disabled':'')))+'</div><label class="pickup-absent"><input type="checkbox" name="tech_'+key+'Absent" data-pickup-absent '+(t[key+'Absent']?'checked':'')+'><span>Non presente</span></label></div>').join('');
+ const optionRows=fields=>fields.map(([key,label,hint])=>'<div class="pickup-row"><div class="pickup-model">'+field(label,input('tech_'+key,t[key]||'','text','maxlength="200" placeholder="'+esc(hint||'Marca e modello')+'"'+(t[key+'Absent']?' disabled':'')))+'</div><label class="pickup-absent"><input type="checkbox" name="tech_'+key+'Absent" data-pickup-absent '+(t[key+'Absent']?'checked':'')+'><span>Non presente</span></label></div>').join('');
  const legacy=(t.pickups||t.tuning)?'<details class="legacy-tech"><summary>Dati della scheda precedente</summary><p class="notice">Questi dati non vengono eliminati. Puoi trasferire i pickup nelle singole posizioni e cancellare le voci precedenti quando vuoi.</p><div class="tech-grid">'+(t.pickups?field('Pickup (voce precedente)',input('tech_pickups',t.pickups,'text','maxlength="200"')):'')+(t.tuning?field('Accordatura (voce precedente)',input('tech_tuning',t.tuning,'text','maxlength="200"')):'')+'</div></details>':'';
- renderDetail('Scheda tecnica · '+g.modello,'<form id="techForm">'+field('Tipo di chitarra',kindSelect('guitar',g.categoria))+'<div class="tech-grid">'+fields+'</div><div class="detail-section" id="electricSpec"><div class="tech-grid">'+techInputs(electricFields,t)+'</div><h3>Pickup</h3><div class="pickup-grid">'+pickups+'</div></div><div class="detail-section" id="acousticSpec"><h3>Cassa e amplificazione</h3><div class="tech-grid">'+techInputs(acousticFields,t)+'</div></div>'+legacy+'<div class="detail-section"><h3>Intervalli cambio corde</h3><p class="notice">Lascia entrambi i campi vuoti per utilizzare le soglie generali ('+state.settings.warn+' / '+state.settings.late+' giorni).</p><div class="tech-grid">'+field('Attenzione (giorni)',input('warn',i.warn??'','number','min="1" max="3649" step="1" placeholder="'+state.settings.warn+'"'))+field('Sostituzione (giorni)',input('late',i.late??'','number','min="2" max="3650" step="1" placeholder="'+state.settings.late+'"'))+'</div></div><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button class="btn" type="submit">Salva scheda</button></div></form>');
- wireTop($('techForm'));
- const syncSpec=()=>{const acoustic=$('techForm').elements.categoria.value==='acoustic';$('electricSpec').hidden=acoustic;$('acousticSpec').hidden=!acoustic};
+ renderDetail('Scheda tecnica · '+g.modello,'<form id="techForm">'+field('Tipo di chitarra',kindSelect('guitar',g.categoria))+'<div class="tech-grid">'+fields+'</div><div class="detail-section" id="electricSpec"><div class="tech-grid">'+techInputs(electricFields,t)+'</div><h3>Pickup</h3><div class="pickup-grid">'+optionRows(PICKUP_FIELDS)+'</div></div><div class="detail-section" id="acousticSpec"><h3>Cassa e amplificazione</h3><div class="tech-grid">'+techInputs(acousticFields.filter(x=>!acousticOptions.includes(x)),t)+'</div><div class="pickup-grid acoustic-options">'+optionRows(acousticOptions)+'</div></div>'+legacy+'<div class="detail-section"><h3>Intervalli cambio corde</h3><p class="notice">Lascia entrambi i campi vuoti per utilizzare le soglie generali ('+state.settings.warn+' / '+state.settings.late+' giorni).</p><div class="tech-grid">'+field('Attenzione (giorni)',input('warn',i.warn??'','number','min="1" max="3649" step="1" placeholder="'+state.settings.warn+'"'))+field('Sostituzione (giorni)',input('late',i.late??'','number','min="2" max="3650" step="1" placeholder="'+state.settings.late+'"'))+'</div></div><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button class="btn" type="submit">Salva scheda</button></div></form>');
+ 
+ const syncSpec=()=>{const acoustic=hollow($('techForm').elements.categoria.value);$('electricSpec').hidden=acoustic;$('acousticSpec').hidden=!acoustic};
  syncSpec();
  $('techForm').addEventListener('change',e=>{if(e.target.name==='categoria')syncSpec();if(e.target.hasAttribute('data-pickup-absent')){let model=e.target.closest('.pickup-row').querySelector('.pickup-model input');model.disabled=e.target.checked}});
- $('techForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),w=get('warn'),l=get('late');if(!canSaveTop(e.target,get))return;if((w||l)&&(!w||!l||!Number.isInteger(Number(w))||!Number.isInteger(Number(l))||Number(w)<1||Number(l)<=Number(w)||Number(l)>3650)){notify('Inserisci entrambe le soglie; la sostituzione deve essere successiva all’attenzione.');return}if(commit(s=>{let item=s.chitarre.find(x=>x.id===id);if(!item)return;delete item.categoria;delete item.tecnica;delete item.intervalli;const tech=Object.fromEntries(TECH_STORE_KEYS.map(k=>[k,get('tech_'+k)]));for(const [k] of PICKUP_FIELDS){tech[k]=get('tech_'+k);tech[k+'Absent']=fd.get('tech_'+k+'Absent')!==null}Object.assign(item,techExtras({categoria:get('categoria'),tecnica:tech,intervalli:{warn:w,late:l}}))})){$('detailsDialog').close();notify('Scheda tecnica salvata.')}})
+ $('techForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),w=get('warn'),l=get('late');if((w||l)&&(!w||!l||!Number.isInteger(Number(w))||!Number.isInteger(Number(l))||Number(w)<1||Number(l)<=Number(w)||Number(l)>3650)){notify('Inserisci entrambe le soglie; la sostituzione deve essere successiva all’attenzione.');return}if(commit(s=>{let item=s.chitarre.find(x=>x.id===id);if(!item)return;delete item.categoria;delete item.tecnica;delete item.intervalli;const tech=Object.fromEntries(TECH_STORE_KEYS.map(k=>[k,get('tech_'+k)]));for(const [k] of [...PICKUP_FIELDS,...acousticOptions]){tech[k]=get('tech_'+k);tech[k+'Absent']=fd.get('tech_'+k+'Absent')!==null}Object.assign(item,techExtras({categoria:get('categoria'),tecnica:tech,intervalli:{warn:w,late:l}}))})){$('detailsDialog').close();notify('Scheda tecnica salvata.')}})
 }
 function showReviewEditor(id,backType='',backId=''){
- const c=state.cambi.find(x=>x.id===id);if(!c)return;
+ const c=state.cambi.find(x=>x.id===id);if(!c||!isChange(c))return;
  const r=c.valutazione||{};
  const html=RATING_FIELDS.map(([key,label])=>'<fieldset class="rate-field"><legend>'+label+'</legend><div class="rate-stars">'+[0,1,2,3,4,5].map(n=>'<label class="rate-option'+(n>0&&n<=Number(r[key])?' marked':'')+'"><input type="radio" name="rate_'+key+'" value="'+n+'" '+(n===(Number(r[key])||0)?'checked':'')+' aria-label="'+(n?n+' su 5':'Non valutato')+'"><span>'+ (n?'★':'—') +'</span></label>').join('')+'</div></fieldset>').join('');
  renderDetail('Valutazione corde','<p class="muted">'+esc(sname(c))+' · '+esc(gname(c))+' · '+fmt(c.data)+'</p><form id="ratingForm">'+html+field('Note sulla valutazione','<textarea name="ratingNote" maxlength="4000" placeholder="Sensazioni, bending, timbro, durata o altri aspetti specifici…">'+esc(r.note||'')+'</textarea>')+'<p class="notice">I criteri possono restare non valutati (—) ed essere completati in seguito.</p><div class="formactions">'+(backType?'<button type="button" class="secondary" data-action="reviews-'+backType+'" data-id="'+esc(backId)+'">Indietro</button>':'<button type="button" class="secondary" data-close-detail>Annulla</button>')+'<button type="submit" class="btn">Salva valutazione</button></div></form>');
@@ -601,7 +741,13 @@ function archiveOrder(records,key,mode){return records.map((record,index)=>({rec
 const orderedGuitars=()=>archiveOrder(state.chitarre,'modello',state.settings.guitarSort);
 const orderedStrings=()=>archiveOrder(state.corde,'marca',state.settings.stringSort);
 function addedLabel(record){let d=createdAt(record);return d?' · Aggiunta: '+new Date(d).toLocaleDateString('it-IT'):''}
-function normalized(raw){if(!raw||!['chitarre','corde','cambi'].every(k=>Array.isArray(raw[k])))throw Error('Formato backup non valido.');const s=blank();const strs=(v)=>typeof v==='string'?v:String(v??'');let seen=new Set();const id=o=>{let i=strs(o.id)||uid();if(i==='__archived'||seen.has(i))throw Error('Identificatore duplicato o riservato. Controlla il backup.');seen.add(i);return i};for(const g of raw.chitarre){if(!g||typeof g!=='object'||typeof g.modello!=='string'||!g.modello.trim())throw Error('Chitarra non valida nel backup.');s.chitarre.push({id:id(g),modello:strs(g.modello),anno:strs(g.anno),note:strs(g.note),foto:safePhoto(g.foto),createdAt:createdAt(g),...techExtras(g)})}seen=new Set();for(const c of raw.corde){if(!c||typeof c!=='object'||typeof c.marca!=='string'||!c.marca.trim())throw Error('Muta non valida nel backup.');s.corde.push({id:id(c),marca:strs(c.marca),foto:safePhoto(c.foto),createdAt:createdAt(c),...categoryData('string',c.categoria)})}seen=new Set();for(const c of raw.cambi){if(!c||typeof c!=='object'||typeof c.modello!=='string'||typeof c.marca!=='string'||!c.modello.trim()||!c.marca.trim()||!goodDate(c.data))throw Error('Cambio non valido nel backup.');const g=strs(c.guitarId)?s.chitarre.find(x=>x.id===strs(c.guitarId)):s.chitarre.find(x=>x.modello===c.modello), st=strs(c.stringId)?s.corde.find(x=>x.id===strs(c.stringId)):s.corde.find(x=>x.marca===c.marca);s.cambi.push({id:id(c),guitarId:g?.id||strs(c.guitarId),stringId:st?.id||strs(c.stringId),modello:strs(c.modello),marca:strs(c.marca),intervento:strs(c.intervento),data:c.data,fotoChitarra:safePhoto(c.fotoChitarra===undefined?g?.foto:c.fotoChitarra),fotoCorda:safePhoto(c.fotoCorda===undefined?st?.foto:c.fotoCorda),...ratingExtras(c)})}if(typeof raw.metadata?.dataBackup==='string'&&raw.metadata.dataBackup&&!isNaN(Date.parse(raw.metadata.dataBackup)))s.metadata.dataBackup=raw.metadata.dataBackup;let w=Number(raw.settings?.warn),l=Number(raw.settings?.late);if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w)s.settings={...s.settings,warn:w,late:l};let recent=Number(raw.settings?.recent);if([4,6,8,10].includes(recent))s.settings.recent=recent;if(typeof raw.settings?.clock==='boolean')s.settings.clock=raw.settings.clock;for(let key of ['guitarSort','stringSort'])if(SORT_MODES.includes(raw.settings?.[key]))s.settings[key]=raw.settings[key];Object.assign(s.settings,appearanceExtras(raw.settings));return s}
+function normalized(raw){if(!raw||!['chitarre','corde','cambi'].every(k=>Array.isArray(raw[k])))throw Error('Formato backup non valido.');const s=blank();const strs=(v)=>typeof v==='string'?v:String(v??'');let seen=new Set();const id=o=>{let i=strs(o.id)||uid();if(i==='__archived'||seen.has(i))throw Error('Identificatore duplicato o riservato. Controlla il backup.');seen.add(i);return i};for(const g of raw.chitarre){if(!g||typeof g!=='object'||typeof g.modello!=='string'||!g.modello.trim())throw Error('Chitarra non valida nel backup.');s.chitarre.push({id:id(g),modello:strs(g.modello),anno:strs(g.anno),note:strs(g.note),foto:safePhoto(g.foto),createdAt:createdAt(g),...techExtras(g)})}seen=new Set();for(const c of raw.corde){if(!c||typeof c!=='object'||typeof c.marca!=='string'||!c.marca.trim())throw Error('Muta non valida nel backup.');s.corde.push({id:id(c),marca:strs(c.marca),foto:safePhoto(c.foto),createdAt:createdAt(c),...categoryData('string',c.categoria)})}seen=new Set();for(const c of raw.cambi){
+ if(c?.tipo!==undefined&&!['maintenance','both','change'].includes(c.tipo))throw Error('Tipo di registrazione sconosciuto.');
+ if(c?.tipo==='maintenance'||c?.tipo==='both'){
+  if(typeof c.intervento!=='string'||!c.intervento.trim())throw Error('Manutenzione senza descrizione.');
+  if(c.tipo==='maintenance'&&(c.marca||c.stringId||c.valutazione||c.fotoCorda))throw Error('Manutenzione con dati di una muta. Controlla il backup.');
+ }
+ if(!c||typeof c!=='object'||typeof c.modello!=='string'||!c.modello.trim()||(isChange(c)&&(typeof c.marca!=='string'||!c.marca.trim()))||!goodDate(c.data))throw Error('Cambio non valido nel backup.');const g=strs(c.guitarId)?s.chitarre.find(x=>x.id===strs(c.guitarId)):s.chitarre.find(x=>x.modello===c.modello), st=!isChange(c)?null:strs(c.stringId)?s.corde.find(x=>x.id===strs(c.stringId)):s.corde.find(x=>x.marca===c.marca);s.cambi.push({id:id(c),guitarId:g?.id||strs(c.guitarId),stringId:st?.id||strs(c.stringId),modello:strs(c.modello),marca:strs(c.marca),intervento:strs(c.intervento),data:c.data,fotoChitarra:safePhoto(c.fotoChitarra===undefined?g?.foto:c.fotoChitarra),fotoCorda:safePhoto(c.fotoCorda===undefined?st?.foto:c.fotoCorda),...ratingExtras(c),...(c.tipo?{tipo:c.tipo}:{})})}if(typeof raw.metadata?.dataBackup==='string'&&raw.metadata.dataBackup&&!isNaN(Date.parse(raw.metadata.dataBackup)))s.metadata.dataBackup=raw.metadata.dataBackup;let w=Number(raw.settings?.warn),l=Number(raw.settings?.late);if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w)s.settings={...s.settings,warn:w,late:l};let recent=Number(raw.settings?.recent);if([4,6,8,10].includes(recent))s.settings.recent=recent;if(typeof raw.settings?.clock==='boolean')s.settings.clock=raw.settings.clock;for(let key of ['guitarSort','stringSort'])if(SORT_MODES.includes(raw.settings?.[key]))s.settings[key]=raw.settings[key];Object.assign(s.settings,appearanceExtras(raw.settings));return s}
 function storageCopy(next){let gs=new Map(next.chitarre.map(g=>[g.id,g.foto])),ss=new Map(next.corde.map(c=>[c.id,c.foto]));return {...next,cambi:next.cambi.map(c=>{let v={...c};if(c.fotoChitarra&&c.fotoChitarra===gs.get(c.guitarId))delete v.fotoChitarra;if(c.fotoCorda&&c.fotoCorda===ss.get(c.stringId))delete v.fotoCorda;return v})}}
 let cloudSaveHook=null;
 // A tab may write only the archive it actually read. Keep the original bytes for recovery.
@@ -610,7 +756,7 @@ const SYNC_KEY='stringlab.rtdb.sync.v1';
 const staleMessage='Un’altra scheda ha modificato l’archivio. Copia eventuali modifiche non salvate e ricarica questa pagina.';
 function updateReadOnly(){
  const off=!!blocked||damaged;
- for(const el of document.querySelectorAll('[data-action="more-change"],#modifyChange,#deleteChange,[data-action^="new-"],[data-action^="edit-"],[data-action^="delete-"],[data-action="technical-guitar"],[data-action="rate-change"],#saveThreshold,#resetSettings,#appearanceReset,#appearanceTheme,#appearanceAccent,#appearanceSize,#guitarSort,#stringSort,#recentCount,#warnDays,#lateDays,#showClock'))el.disabled=off;
+ for(const el of document.querySelectorAll('[data-action="more-change"],#modifyChange,#deleteChange,[data-action^="new-"],[data-action^="edit-"],[data-action^="delete-"],[data-action="technical-guitar"],[data-action="rate-change"],#saveThreshold,#resetSettings,#appearanceReset,#appearanceTheme,#appearanceAccent,#appearanceSize,#guitarSort,#stringSort,#warnDays,#lateDays,#showClock'))el.disabled=off;
 }
 function warnStorage(){
  updateReadOnly();
@@ -691,20 +837,20 @@ const related=g=>sorted().filter(c=>c.guitarId===g.id);
 function status(date,g,home=false){let d=dayDiff(date);if(d===null)return '<span class="status neutral">Mai registrato</span>';let css=toneForDays(d,g),label=d<0?'Programmato':home?(css==='red'?'Da controllare':css==='yellow'?'Attenzione':'In regola'):d===0?'Oggi':d+' giorni fa';return '<span class="status '+css+'">'+label+'</span>'}
 function empty(text){return '<div class="empty">'+esc(text)+'</div>'}
 function photo(v, fallback){return '<div class="photo">'+(safePhoto(v)?'<img alt="" src="'+esc(v)+'">':fallback)+'</div>'}
-function table(rows,full=false){
- if(!rows.length)return empty('Nessun cambio corde registrato.');
- if(!full)return '<div class="tablewrap"><table class="recent-table"><thead><tr><th>Chitarra</th><th>Muta</th><th>Data</th><th>Tempo trascorso</th></tr></thead><tbody>'+rows.map(c=>'<tr><td>'+esc(gname(c))+'</td><td>'+esc(sname(c))+'</td><td>'+fmt(c.data)+'</td><td>'+status(c.data,guitar(c))+'</td></tr>').join('')+'</tbody></table></div>';
+function table(rows){
+ if(!rows.length)return empty('Nessuna registrazione.');
  return '<ul class="log-list">'+rows.map(c=>{
  const name=gname(c),set=sname(c),date=fmt(c.data);
  const rate=c.valutazione?'★ '+(ratingAverage(c)===null?'Note':reviewFormat(ratingAverage(c))):'Valuta corde';
- return '<li><div class="log-main"><strong>'+esc(name)+'</strong><span>'+esc(set)+'</span>'+(c.intervento?'<p>'+esc(c.intervento)+'</p>':'')+'</div><div class="log-date"><time datetime="'+esc(c.data)+'">'+date+'</time>'+status(c.data,guitar(c))+'</div><div class="log-actions"><button type="button" class="iconbtn" data-action="rate-change" data-id="'+esc(c.id)+'">'+rate+'</button><button type="button" class="more-change" aria-haspopup="dialog" aria-label="Altre azioni per '+esc(name)+' del '+date+'" data-action="more-change" data-id="'+esc(c.id)+'"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></li>'
+ const days=dayDiff(c.data),when=isChange(c)?status(c.data,guitar(c)):'<span class="status">'+(days<0?'Programmata':days===0?'Oggi':days===1?'Ieri':days+' giorni fa')+'</span>';
+ return '<li class="'+(isChange(c)?'with-strings':'service-only')+'"><div class="log-main"><span class="record-kind">'+recordName(c)+'</span><strong>'+esc(name)+'</strong>'+(isChange(c)?'<span>'+esc(set)+'</span>':'')+(c.intervento?'<p>'+esc(c.intervento)+'</p>':'')+'</div><div class="log-date"><time datetime="'+esc(c.data)+'">'+date+'</time>'+when+'</div><div class="log-actions">'+(isChange(c)?'<button type="button" class="iconbtn" data-action="rate-change" data-id="'+esc(c.id)+'">'+rate+'</button>':'')+'<button type="button" class="more-change" aria-haspopup="dialog" aria-label="Altre azioni per '+esc(name)+' del '+date+'" data-action="more-change" data-id="'+esc(c.id)+'"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></li>'
  }).join('')+'</ul>'
 }
 function tileHTML(value,name,selected,target){return '<button type="button" class="guitar-tile'+(selected?' selected':'')+'" data-picker="'+esc(target)+'" data-value="'+esc(value)+'" aria-pressed="'+(selected?'true':'false')+'"><span>'+esc(name)+'</span></button>'}
 function options(control,items,placeholder,name){let old=control.value,id=control.id;control.value=items.some(x=>x.id===old)?old:'';let tiles=$(id+'Tiles');if(!tiles)return;tiles.innerHTML=(id==='changeFilter'?tileHTML('','Tutte',!control.value,id):'')+items.map(x=>tileHTML(x.id,x[name],control.value===x.id,id)).join('');if(!items.length&&id!=='changeFilter')tiles.innerHTML='<span class="muted">Nessuna chitarra registrata.</span>'}
 function updatePicker(id,value){let el=$(id);if(!el)return;el.value=value;let tiles=$(id+'Tiles');if(tiles)tiles.querySelectorAll('button[data-picker]').forEach(x=>{let on=x.dataset.value===value;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});if(id==='changeFilter')renderChanges();else maintenance(id)}
 function guitarRadio(items,val,item){let a=items.map(g=>({id:g.id,n:g.modello}));if(item&&!items.some(g=>g.id===val))a.push({id:'__archived',n:item.modello+' (archiviata)'});return '<fieldset class="guitar-fieldset"><legend>Chitarra</legend><div class="guitar-tiles radio-tiles">'+a.map(g=>'<label class="guitar-radio"><input type="radio" name="guitarId" value="'+esc(g.id)+'" required '+(g.id===val||(g.id==='__archived'&&item&&!items.some(x=>x.id===val))?'checked':'')+'><span>'+esc(g.n)+'</span></label>').join('')+'</div></fieldset>'}
-function maintenance(which){let id=$(which).value;let g=state.chitarre.find(x=>x.id===id);$(which+'Result').innerHTML=g?table(related(g),true):empty('Seleziona una chitarra per visualizzare gli interventi.');updateReadOnly()}
+function maintenance(which){let id=$(which).value;let g=state.chitarre.find(x=>x.id===id);$(which+'Result').innerHTML=g?table(related(g)):empty('Seleziona una chitarra per visualizzare gli interventi.');updateReadOnly()}
 // The period controls only statistics. History and maintenance stay complete.
 const periods={'all':'All time','24':'2 anni','12':'1 anno','6':'6 mesi','3':'3 mesi'};
 let period='all';
@@ -725,7 +871,7 @@ function periodControl(id,label){
  return '<div class="period-control"><select id="'+id+'" aria-label="'+label+'">'+['all','24','12','6','3'].map(k=>'<option value="'+k+'">'+periods[k]+'</option>').join('')+'</select><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
 }
 function installPeriod(){
- for(const [id,label] of [['periodTotal','Periodo dei cambi corde totali'],['periodHome','Periodo del grafico per chitarra'],['periodChanges','Periodo del grafico delle mute']]){
+ for(const [id,label] of [['periodHome','Periodo del grafico per chitarra'],['periodChanges','Periodo del grafico delle mute']]){
   $(id+'Box').innerHTML=periodControl(id,label);
   $(id).addEventListener('change',()=>setPeriod($(id).value))
  }
@@ -733,7 +879,7 @@ function installPeriod(){
 }
 function setPeriod(value){
  period=Object.hasOwn(periods,value)?value:'all';
- for(const id of ['periodTotal','periodHome','periodChanges'])$(id).value=period;
+ for(const id of ['periodHome','periodChanges'])$(id).value=period;
  renderOverviewChart();renderStringChart()
 }
 function groupId(c,guitar){
@@ -762,13 +908,13 @@ function chartLine(name,n,total,color){
  const percent=(100*n/total).toLocaleString('it-IT',{maximumFractionDigits:1});
  return '<li><i style="background:'+color+'"></i><span>'+esc(name)+'</span><b>'+n+'</b><small>'+percent+'%</small></li>'
 }
-function counts(){return tally(state.cambi).map(g=>[g.name,g.rows.length])}
+function counts(){return tally(changesOnly()).map(g=>[g.name,g.rows.length])}
 function renderOverviewChart(){
- const rows=periodRows(state.cambi),total=rows.length;
- $('metricC').textContent=String(total);$('homeRange').textContent=dateCaption();
- if(!total){$('homeChart').innerHTML=empty(state.cambi.length?'Nessun cambio nel periodo scelto.':'Il grafico apparirà dopo il primo cambio corde.');return}
+ const all=changesOnly(),rows=periodRows(all),total=rows.length;
+ $('metricC').textContent=String(all.length);$('homeRange').textContent=dateCaption();
+ if(!total){$('homeChart').innerHTML=empty(all.length?'Nessun cambio nel periodo scelto.':'Il grafico apparirà dopo il primo cambio corde.');return}
  let parts='',list='',offset=0;
- const tools=tally(rows),colors=new Map(tally(state.cambi).map((g,i)=>[g.key,colorAt(i)]));
+ const tools=tally(rows),colors=new Map(tally(changesOnly()).map((g,i)=>[g.key,colorAt(i)]));
  for(const g of tools){
   const n=g.rows.length,share=100*n/total,space=tools.length===1?0:Math.min(.86,share*.16),color=colors.get(g.key);
   parts+='<circle cx="64" cy="64" r="52" pathLength="100" stroke="'+color+'" stroke-dasharray="'+(share-space)+' '+(100-share+space)+'" stroke-dashoffset="'+(-offset-space/2)+'"/>';
@@ -776,12 +922,12 @@ function renderOverviewChart(){
  }
  $('homeChart').innerHTML='<div class="chart-ring"><svg viewBox="0 0 128 128" aria-hidden="true"><g fill="none" stroke-width="15" transform="rotate(-90 64 64)">'+parts+'</g></svg><div><strong>'+total+'</strong><span>'+(total===1?'cambio':'cambi')+'</span></div></div><ul class="chart-legend">'+list+'</ul>'
 }
-function matchingChanges(){
+function matchingChanges(filter=logFilter){
  const q=$('changeSearch').value.toLowerCase().trim(),id=$('changeFilter').value;
- return sorted().filter(c=>(!id||c.guitarId===id)&&(gname(c)+' '+sname(c)+' '+c.intervento+' '+(c.valutazione?.note||'')+' '+c.data).toLowerCase().includes(q))
+ return sorted().filter(c=>(filter==='all'||(filter==='strings'?isChange(c):isService(c)))&&(!id||c.guitarId===id)&&(gname(c)+' '+recordName(c)+' '+sname(c)+' '+c.intervento+' '+(c.valutazione?.note||'')+' '+c.data).toLowerCase().includes(q))
 }
 function stringChartData(){
- const rows=periodRows(matchingChanges()),sets=tally(state.cambi,false),colors=new Map(sets.map((x,i)=>[x.key,colorAt(i)]));
+ const rows=periodRows(matchingChanges('strings')),sets=tally(changesOnly(),false),colors=new Map(sets.map((x,i)=>[x.key,colorAt(i)]));
  return {rows,colors,guitars:tally(rows).map(g=>({...g,sets:tally(g.rows,false)}))}
 }
 function renderStringChart(){
@@ -796,10 +942,10 @@ function renderStringChart(){
  }).join('')||empty('Nessun cambio per il periodo e i filtri selezionati.')
 }
 function renderChanges(){
- const rows=matchingChanges();$('changeTable').innerHTML=rows.length?table(rows,true):empty(state.cambi.length?'Nessun risultato per questi filtri.':'Nessun cambio corde registrato.');
+ const rows=matchingChanges();$('changeTable').innerHTML=rows.length?table(rows):empty(state.cambi.length?'Nessun risultato per questi filtri.':'Nessuna registrazione.');
  renderStringChart();updateReadOnly()
 }
-function render(){ applyAppearance();$('metricG').textContent=state.chitarre.length;$('metricB').textContent=state.metadata.dataBackup?new Date(state.metadata.dataBackup).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'Mai eseguito';$('recentHeading').textContent='Ultimi '+state.settings.recent+' cambi corde';$('recent').innerHTML=table(sorted().slice(0,state.settings.recent));renderOverviewChart();$('statusList').innerHTML=state.chitarre.length?state.chitarre.map(g=>{let c=currentChange(g);return '<div class="status-row"><div class="status-thumb" aria-hidden="true">'+(safePhoto(g.foto)?'<img alt="" src="'+esc(g.foto)+'">':'♫')+'</div><div class="status-info"><strong>'+esc(g.modello)+'</strong><div class="muted">'+(c?esc(sname(c))+' · '+fmt(c.data):'Nessuna registrazione')+'</div>'+usageHTML(c,g)+'</div>'+status(c?.data,g,true)+'</div>'}).join(''):empty('Aggiungi il tuo primo strumento.');$('warnDays').value=state.settings.warn;$('lateDays').value=state.settings.late;$('recentCount').value=String(state.settings.recent);$('showClock').checked=state.settings.clock;$('clock').hidden=!state.settings.clock;$('settingsBackup').textContent=$('metricB').textContent;$('settingsGuitars').textContent=state.chitarre.length;$('settingsStrings').textContent=state.corde.length;$('settingsChanges').textContent=state.cambi.length;updateLegend();for(const id of ['maintenanceHome','maintenanceGuitars']){options($(id),orderedGuitars(),'Scegli uno strumento','modello');maintenance(id)}options($('changeFilter'),orderedGuitars(),'Tutte le chitarre','modello');renderGuitars();renderStrings();renderChanges()}
+function render(){ applyAppearance();$('metricG').textContent=state.chitarre.length;$('metricB').textContent=state.metadata.dataBackup?new Date(state.metadata.dataBackup).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'Mai eseguito';renderOverviewChart();$('statusList').innerHTML=state.chitarre.length?state.chitarre.map(g=>{let c=currentChange(g);return '<div class="status-row"><div class="status-thumb" aria-hidden="true">'+(safePhoto(g.foto)?'<img alt="" src="'+esc(g.foto)+'">':'♫')+'</div><div class="status-info"><strong>'+esc(g.modello)+'</strong><div class="muted">'+(c?esc(sname(c))+' · '+fmt(c.data):'Nessun cambio registrato')+'</div>'+usageHTML(c,g)+'</div>'+status(c?.data,g,true)+'</div>'}).join(''):empty('Aggiungi il tuo primo strumento.');$('warnDays').value=state.settings.warn;$('lateDays').value=state.settings.late;$('showClock').checked=state.settings.clock;$('clock').hidden=!state.settings.clock;$('settingsBackup').textContent=$('metricB').textContent;$('settingsGuitars').textContent=state.chitarre.length;$('settingsStrings').textContent=state.corde.length;$('settingsChanges').textContent=changesOnly().length;$('settingsServices').textContent=state.cambi.filter(isService).length;refreshHome();updateLegend();for(const id of ['maintenanceGuitars']){options($(id),orderedGuitars(),'Scegli uno strumento','modello');maintenance(id)}options($('changeFilter'),orderedGuitars(),'Tutte le chitarre','modello');renderGuitars();renderStrings();renderChanges()}
 // Only show the disclosure control if the description exceeds its three-line preview.
 function syncGuitarDescriptions(){
   for(const box of $('guitarCards').querySelectorAll('.guitar-description')){
@@ -881,12 +1027,12 @@ function guitarTechnicalCard(g,index=0){
  const flush=()=>{if(pending.length){rows.push('<div class="guitar-tech-row">'+pending.join('')+'</div>');pending=[]}};
  const addItem=item=>{if(item){pending.push(item);if(pending.length===2)flush()}};
  const add=(label,value,absent=false)=>addItem(spec(label,value,absent));
- for(const [key,label] of [...TECH_FIELDS,...(g.categoria==='acoustic'?acousticFields:electricFields)]){
+ for(const [key,label] of [...TECH_FIELDS,...(hollow(g.categoria)?acousticFields:electricFields)]){
   if(key==='frets'){const count=spec(label,t.frets),type=spec('Tipo di tasti',t.fretType);if(count&&type){flush();rows.push('<div class="guitar-tech-row guitar-tech-pair">'+count+type+'</div>')}else addItem(count||type);continue}
   if(key==='fretType')continue;
-  if(key==='top'&&g.categoria==='acoustic'&&!t.top)add('Top','Da completare',true);else add(label,t[key]);
+  if(t[key+'Absent'])add(label,'Non presente',true);else add(label,t[key]);
  }
- if(g.categoria!=='acoustic')for(const [key,label] of PICKUP_FIELDS){const absent=t[key+'Absent']===true;add(label,absent?'Non presente':t[key],absent)}
+ if(!hollow(g.categoria))for(const [key,label] of PICKUP_FIELDS){const absent=t[key+'Absent']===true;add(label,absent?'Non presente':t[key],absent)}
  // Preserve visibility of any data entered with earlier releases.
  add('Pickup (voce precedente)',t.pickups);add('Accordatura (voce precedente)',t.tuning);
  if(g.intervalli){add('Attenzione corde',g.intervalli.warn+' giorni');add('Sostituzione corde',g.intervalli.late+' giorni')}
@@ -894,15 +1040,18 @@ function guitarTechnicalCard(g,index=0){
  return '<section class="guitar-tech-card"><div class="guitar-tech-head"><h3>Scheda tecnica</h3><button type="button" class="guitar-tech-edit" data-action="technical-guitar" data-id="'+esc(g.id)+'" aria-label="Modifica scheda tecnica di '+esc(g.modello)+'"><span aria-hidden="true">✎</span> Modifica</button></div>'+(rows.length?'<div class="guitar-tech-grid'+(rows.length>3?' more-rows':'')+'" id="guitar-tech-'+index+'">'+rows.join('')+'</div><button type="button" class="note-toggle guitar-tech-toggle" data-tech-toggle aria-controls="guitar-tech-'+index+'" aria-expanded="false" aria-label="Mostra altro della scheda tecnica"'+(rows.length>3?'':' hidden')+'>Mostra altro</button>':'<p class="guitar-tech-empty">Nessun dato tecnico registrato.</p>')+'</section>'
 }
 function renderGuitars(){$('guitarSort').value=state.settings.guitarSort;let q=$('guitarSearch').value.toLowerCase(), gs=orderedGuitars().filter(g=>belongs('guitar',g)&&(g.modello+' '+g.anno+' '+g.note+' '+Object.values(g.tecnica||{}).join(' ')).toLowerCase().includes(q));$('guitarCards').innerHTML=gs.length?gs.map((g,i)=>'<article class="panel instrument">'+photo(g.foto,'♫')+'<div class="instrumentbody"><div class="guitar-card-heading">'+badge('guitar',g)+'<h2>'+esc(g.modello)+'</h2><p class="muted">'+esc(g.anno||'Anno non indicato')+esc(addedLabel(g))+'</p></div>'+guitarTechnicalCard(g,i)+'<div class="guitar-description"><h3>Descrizione e note</h3><p class="guitar-note" id="guitar-note-'+i+'">'+esc(g.note||'Nessuna descrizione')+'</p><button type="button" class="note-toggle" data-note-toggle aria-expanded="false" aria-controls="guitar-note-'+i+'" hidden>Mostra altro</button></div><div class="guitar-card-meta"><div>'+status(currentChange(g)?.data,g)+'</div><div>'+reviewSummary(reviewsFor('guitar',g.id))+'</div></div><div class="guitar-actions"><button type="button" class="iconbtn" data-action="reviews-guitar" data-id="'+esc(g.id)+'">Valutazioni</button><button class="iconbtn" data-action="edit-guitar" data-id="'+esc(g.id)+'">Modifica</button><button class="iconbtn" data-action="maintenance" data-id="'+esc(g.id)+'">Storico</button><button class="iconbtn" data-action="delete-guitar" data-id="'+esc(g.id)+'">Elimina</button></div></div></article>').join(''):empty(q||$('guitarKindFilter').value?'Nessun risultato.':'Nessuna chitarra. Aggiungi il tuo primo strumento.');syncGuitarLayouts();updateReadOnly()}
-function renderStrings(){$('stringSort').value=state.settings.stringSort;let q=$('stringSearch').value.toLowerCase(), ss=orderedStrings().filter(s=>belongs('string',s)&&s.marca.toLowerCase().includes(q));$('stringCards').innerHTML=ss.length?ss.map(s=>'<article class="panel instrument">'+photo(s.foto,'≋')+'<div class="instrumentbody">'+badge('string',s)+'<h2>'+esc(s.marca)+'</h2><p class="muted">'+state.cambi.filter(c=>c.stringId===s.id).length+' cambi associati'+esc(addedLabel(s))+'</p><div>'+reviewSummary(reviewsFor('string',s.id))+'</div><div class="inline"><button type="button" class="iconbtn" data-action="reviews-string" data-id="'+esc(s.id)+'">Valutazioni</button><button class="iconbtn" data-action="edit-string" data-id="'+esc(s.id)+'">Modifica</button><button class="iconbtn" data-action="delete-string" data-id="'+esc(s.id)+'">Elimina</button></div></div></article>').join(''):empty(q||$('stringKindFilter').value?'Nessun risultato.':'Nessuna muta registrata.');updateReadOnly()}
-const titles={home:['Panoramica','Tieni sotto controllo le tue chitarre.'],guitars:['Le tue chitarre','Organizza il tuo archivio di strumenti.'],strings:['Le tue corde','Registra le mute che utilizzi.'],changes:['Cambi corde','Registra i cambi e consulta gli interventi.'],settings:['Impostazioni','Personalizza StringLab e gestisci il tuo archivio.']};
+function renderStrings(){$('stringSort').value=state.settings.stringSort;let q=$('stringSearch').value.toLowerCase(), ss=orderedStrings().filter(s=>belongs('string',s)&&s.marca.toLowerCase().includes(q));$('stringCards').innerHTML=ss.length?ss.map(s=>'<article class="panel instrument">'+photo(s.foto,'≋')+'<div class="instrumentbody">'+badge('string',s)+'<h2>'+esc(s.marca)+'</h2><p class="muted">'+state.cambi.filter(c=>isChange(c)&&c.stringId===s.id).length+' cambi associati'+esc(addedLabel(s))+'</p><div>'+reviewSummary(reviewsFor('string',s.id))+'</div><div class="inline"><button type="button" class="iconbtn" data-action="reviews-string" data-id="'+esc(s.id)+'">Valutazioni</button><button class="iconbtn" data-action="edit-string" data-id="'+esc(s.id)+'">Modifica</button><button class="iconbtn" data-action="delete-string" data-id="'+esc(s.id)+'">Elimina</button></div></div></article>').join(''):empty(q||$('stringKindFilter').value?'Nessun risultato.':'Nessuna muta registrata.');updateReadOnly()}
+const titles={home:['Panoramica','Tieni sotto controllo le tue chitarre.'],guitars:['Le tue chitarre','Organizza il tuo archivio di strumenti.'],strings:['Le tue corde','Registra le mute che utilizzi.'],changes:['Cambi corde','Registra cambi corde e manutenzioni, anche separatamente.'],settings:['Impostazioni','Personalizza StringLab e gestisci il tuo archivio.']};
 function go(p){if(!titles[p])return;page=p;$('syncAlert').hidden=!!blocked||!cloudConflict||!cloudConnected||!cloudReady||p==='settings';document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>{x.classList.toggle('active',x.dataset.page===p);if(x.dataset.page===p)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$('pageTitle').textContent=titles[p][0];$('pageSubtitle').textContent=titles[p][1];window.scrollTo(0,0);if(p==='guitars')syncGuitarLayouts()}
 const field=(label,content)=>'<label class="field">'+label+content+'</label>';
 function input(name,value,type='text',extra=''){return '<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+extra+'>'}
-function openEditor(type,id){let items=type==='guitar'?state.chitarre:type==='string'?state.corde:state.cambi;let item=items.find(x=>x.id===id)||null;edit={type,id:item?.id||null};newPhoto=null;photoRemoved=false;photoPending=false;photoRequest++;$('saveEditor').disabled=false;$('editorNotice').hidden=true;$('editorNotice').textContent='';$('editorTitle').textContent=(item?'Modifica ':'Registra ')+({guitar:'chitarra',string:'muta di corde',change:'cambio corde'}[type]);let html='';
-if(type==='guitar'||type==='string'){html+=type==='guitar'?field('Nome o modello',input('modello',item?.modello,'text','required maxlength="100"'))+field('Anno di produzione',input('anno',item?.anno,'number','min="1800" max="2200"'))+field('Descrizione e note','<textarea name="note">'+esc(item?.note)+'</textarea>'):field('Marca e scalatura',input('marca',item?.marca,'text','required maxlength="150" placeholder="Es. D’Addario EXL125 9-46"'));html+=field(type==='guitar'?'Tipo di chitarra':'Categoria corde',kindSelect(type,item?.categoria||''));if(type==='guitar')html+=topField(item?.tecnica?.top);html+=field('URL fotografia',input('foto',item?.foto?.startsWith('http')?item.foto:'','url','placeholder="https://…"'))+field('Oppure carica una foto (massimo 1,5 MB)','<input name="file" type="file" accept="image/*,.heic,.heif">')+'<div class="photo-edit" id="photoWrap" hidden><img id="photoPreview" class="photoPreview" alt="Anteprima della foto"><button type="button" id="photoTrash" class="photo-trash" title="Elimina foto" aria-label="Elimina foto"><span aria-hidden="true">🗑</span></button><span id="photoProblem" class="photo-problem" hidden>Immagine non visualizzabile</span></div><p class="notice" id="photoHelp">JPEG, PNG e altri formati leggibili dal browser. Le foto vengono ottimizzate automaticamente.</p>'}
-else{if(!item&&(!state.chitarre.length||!state.corde.length)){notify('Registra prima almeno una chitarra e una muta di corde.');go(!state.chitarre.length?'guitars':'strings');return}const select=(name,arr,val,key,fallback)=>'<select name="'+name+'" required><option value="">Seleziona…</option>'+arr.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===val?'selected':'')+'>'+esc(x[key])+'</option>').join('')+(item&&!arr.some(x=>x.id===val)?'<option value="__archived" selected>'+esc(fallback)+' (archiviata)</option>':'')+'</select>';html+=guitarRadio(orderedGuitars(),item?.guitarId,item)+field('Muta di corde',select('stringId',orderedStrings(),item?.stringId,'marca',item?.marca))+field('Data del cambio',input('data',item?.data||today(),'date','required'))+field('Intervento di manutenzione / note','<textarea name="intervento" placeholder="Pulizia, setup, regolazioni…">'+esc(item?.intervento)+'</textarea>')}
-$('fields').innerHTML=html;if(type==='guitar')wireTop($('editForm'));if(type!=='change'){let preview=$('photoPreview'),wrap=$('photoWrap'),file=$('editForm').elements.file,url=$('editForm').elements.foto,help=$('photoHelp');
+function openEditor(type,id){let items=type==='guitar'?state.chitarre:type==='string'?state.corde:state.cambi;let item=items.find(x=>x.id===id)||null;edit={type,id:item?.id||null};newPhoto=null;photoRemoved=false;photoPending=false;photoRequest++;$('saveEditor').disabled=false;$('editorNotice').hidden=true;$('editorNotice').textContent='';$('editorTitle').textContent=(item?'Modifica ':'Registra ')+({guitar:'chitarra',string:'muta di corde',change:'intervento'}[type]);let html='';
+if(type==='guitar'||type==='string'){html+=type==='guitar'?field('Nome o modello',input('modello',item?.modello,'text','required maxlength="100"'))+field('Anno di produzione',input('anno',item?.anno,'number','min="1800" max="2200"'))+field('Descrizione e note','<textarea name="note">'+esc(item?.note)+'</textarea>'):field('Marca e scalatura',input('marca',item?.marca,'text','required maxlength="150" placeholder="Es. D’Addario EXL125 9-46"'));html+=field(type==='guitar'?'Tipo di chitarra':'Categoria corde',kindSelect(type,item?.categoria||''));html+=field('URL fotografia',input('foto',item?.foto?.startsWith('http')?item.foto:'','url','placeholder="https://…"'))+field('Oppure carica una foto (massimo 1,5 MB)','<input name="file" type="file" accept="image/*,.heic,.heif">')+'<div class="photo-edit" id="photoWrap" hidden><img id="photoPreview" class="photoPreview" alt="Anteprima della foto"><button type="button" id="photoTrash" class="photo-trash" title="Elimina foto" aria-label="Elimina foto"><span aria-hidden="true">🗑</span></button><span id="photoProblem" class="photo-problem" hidden>Immagine non visualizzabile</span></div><p class="notice" id="photoHelp">JPEG, PNG e altri formati leggibili dal browser. Le foto vengono ottimizzate automaticamente.</p>'}
+else{
+ if(!item&&!state.chitarre.length){notify('Aggiungi prima una chitarra.');go('guitars');return}
+ html=serviceForm(item)
+}
+$('fields').innerHTML=html;if(type==='change')wireService(item);if(type!=='change'){let preview=$('photoPreview'),wrap=$('photoWrap'),file=$('editForm').elements.file,url=$('editForm').elements.foto,help=$('photoHelp');
 function show(v){wrap.hidden=!v;preview.hidden=!v;$('photoProblem').hidden=true;if(v)preview.src=v;else preview.removeAttribute('src')}
 preview.addEventListener('error',()=>{if(!wrap.hidden){preview.hidden=true;$('photoProblem').hidden=false;help.textContent='La foto non è visualizzabile: verifica il link diretto o carica un file.'}});
 preview.addEventListener('load',()=>{preview.hidden=false;$('photoProblem').hidden=true});
@@ -914,13 +1063,13 @@ url.addEventListener('input',()=>{photoRequest++;photoPending=false;newPhoto=nul
 function optimizePhoto(file){return new Promise((resolve,reject)=>{let objectURL;try{objectURL=URL.createObjectURL(file)}catch(e){reject(Error('Impossibile leggere il file.'));return}let im=new Image();let done=false;const finish=(error,result)=>{if(done)return;done=true;URL.revokeObjectURL(objectURL);error?reject(error):resolve(result)};
 im.onerror=()=>finish(Error('Formato non leggibile in Safari. Esporta la foto in JPEG o PNG.'));
 im.onload=()=>{try{let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw Error('Immagine non valida.');let scale=Math.min(1,1100/Math.max(w,h)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));let ctx=canvas.getContext('2d');if(!ctx)throw Error('Impossibile elaborare l’immagine.');ctx.fillStyle='#25211d';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);let result=canvas.toDataURL('image/jpeg',.84);for(let q=.76;result.length>270000&&q>=.38;q-=.08)result=canvas.toDataURL('image/jpeg',q);if(result.length>270000){let c=document.createElement('canvas');c.width=Math.max(1,Math.round(canvas.width*.72));c.height=Math.max(1,Math.round(canvas.height*.72));c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);result=c.toDataURL('image/jpeg',.65)}if(!safePhoto(result))throw Error('Impossibile convertire la fotografia.');finish(null,result)}catch(e){finish(Error(e.message||'Errore durante l’ottimizzazione.'))}};im.src=objectURL})}
-$('editForm').addEventListener('submit',async e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),{type,id}=edit;let ok=false;if(type==='guitar'&&!canSaveTop(e.target,get))return;if(type==='guitar'||type==='string'){let key=type==='guitar'?'chitarre':'corde',old=state[key].find(x=>x.id===id),name=get(type==='guitar'?'modello':'marca');if(!name){notify('Inserisci un nome.');return}
-if(get('foto')&&!/^https:\/\//i.test(get('foto'))&&get('foto')!==old?.foto){notify('Usa un link HTTPS per la fotografia oppure carica un file.');return}let file=e.target.elements.file.files[0];if(photoPending||(file&&!newPhoto)){notify('Attendi il caricamento della foto.');return}let f=photoRemoved?'':newPhoto||safePhoto(get('foto'))||old?.foto||'';let added=old?createdAt(old):new Date().toISOString();let record=type==='guitar'?{id:id||uid(),modello:name,anno:get('anno'),note:get('note'),foto:f,createdAt:added,...techExtras({...old,categoria:get('categoria'),tecnica:{...old?.tecnica,top:get('tech_top')}})}:{id:id||uid(),marca:name,foto:f,createdAt:added,...categoryData('string',get('categoria'))};ok=commit(s=>{let i=s[key].findIndex(x=>x.id===id);if(i<0)s[key].push(record);else s[key][i]=record})}else{let old=state.cambi.find(x=>x.id===id),g=state.chitarre.find(x=>x.id===get('guitarId')),st=state.corde.find(x=>x.id===get('stringId'));if((!g&&!(old&&get('guitarId')==='__archived'))||(!st&&!(old&&get('stringId')==='__archived'))||!goodDate(get('data'))){notify('Controlla chitarra, muta e data.');return}if(old?.valutazione&&((g&&g.id!==old.guitarId)||(st&&st.id!==old.stringId))&&!confirm('Questa registrazione contiene una valutazione. Mantenere la valutazione anche con la nuova chitarra o muta?'))return;let record={id:id||uid(),guitarId:g?.id||old.guitarId,stringId:st?.id||old.stringId,modello:g?.modello||old.modello,marca:st?.marca||old.marca,intervento:get('intervento'),data:get('data'),fotoChitarra:g?g.foto:(old?.fotoChitarra||''),fotoCorda:st?st.foto:(old?.fotoCorda||''),...ratingExtras(old)};ok=commit(s=>{let i=s.cambi.findIndex(x=>x.id===id);if(i<0)s.cambi.push(record);else s.cambi[i]=record})}if(ok){$('editor').close();notify('Registrazione salvata.')}});
-function remove(type,id){let key=type==='guitar'?'chitarre':type==='string'?'corde':'cambi';if(!confirm(type==='change'?'Eliminare questo cambio corde?':'Eliminare questo elemento dall’archivio? Le registrazioni storiche verranno conservate.'))return;if(commit(s=>{s[key]=s[key].filter(x=>x.id!==id)}))notify('Elemento eliminato.')}
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close-detail')){$('detailsDialog').close();return}if(b.dataset.action==='more-change'){changeMenu(b.dataset.id);return}if(b.dataset.action==='technical-guitar'){showTechnical(b.dataset.id);return}if(b.dataset.action==='reviews-guitar'||b.dataset.action==='reviews-string'){showReviews(b.dataset.action.split('-')[1],b.dataset.id);return}if(b.dataset.action==='rate-change'){showReviewEditor(b.dataset.id,b.dataset.reviewType,b.dataset.reviewId);return}if(b.dataset.action==='download-backup'||b.dataset.action==='restore-backup'){historyRead(b.dataset.id,b.dataset.action.split('-')[0]);return}if(b.hasAttribute('data-tech-toggle')){toggleGuitarTechnical(b);return}if(b.hasAttribute('data-note-toggle')){toggleGuitarDescription(b);return}if(b.dataset.picker){updatePicker(b.dataset.picker,b.dataset.value);return}if(b.dataset.page)go(b.dataset.page);if(b.dataset.go)go(b.dataset.go);if(b.hasAttribute('data-close'))$('editor').close();let a=b.dataset.action;if(!a)return;let [verb,type]=a.split('-');if(verb==='new'||verb==='edit')openEditor(type,b.dataset.id);if(verb==='delete')remove(type,b.dataset.id);if(verb==='maintenance'){go('guitars');updatePicker('maintenanceGuitars',b.dataset.id);$('maintenanceGuitarsTiles').scrollIntoView({block:'center',behavior:'smooth'})}});
+$('editForm').addEventListener('submit',async e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),{type,id}=edit;let ok=false;if(type==='guitar'||type==='string'){let key=type==='guitar'?'chitarre':'corde',old=state[key].find(x=>x.id===id),name=get(type==='guitar'?'modello':'marca');if(!name){notify('Inserisci un nome.');return}
+if(get('foto')&&!/^https:\/\//i.test(get('foto'))&&get('foto')!==old?.foto){notify('Usa un link HTTPS per la fotografia oppure carica un file.');return}let file=e.target.elements.file.files[0];if(photoPending||(file&&!newPhoto)){notify('Attendi il caricamento della foto.');return}let f=photoRemoved?'':newPhoto||safePhoto(get('foto'))||old?.foto||'';let added=old?createdAt(old):new Date().toISOString();let record=type==='guitar'?{id:id||uid(),modello:name,anno:get('anno'),note:get('note'),foto:f,createdAt:added,...techExtras({...old,categoria:get('categoria')})}:{id:id||uid(),marca:name,foto:f,createdAt:added,...categoryData('string',get('categoria'))};ok=commit(s=>{let i=s[key].findIndex(x=>x.id===id);if(i<0)s[key].push(record);else s[key][i]=record})}else{ok=saveService(id,get)}if(ok){$('editor').close();notify('Registrazione salvata.')}});
+function remove(type,id){let key=type==='guitar'?'chitarre':type==='string'?'corde':'cambi';if(!confirm(type==='change'?'Eliminare questa registrazione dallo storico?':'Eliminare questo elemento dall’archivio? Le registrazioni storiche verranno conservate.'))return;if(commit(s=>{s[key]=s[key].filter(x=>x.id!==id)}))notify('Elemento eliminato.')}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-close-detail')){$('detailsDialog').close();return}if(b.dataset.logFilter){chooseFilter(b.dataset.logFilter);return}if(b.dataset.action==='more-change'){changeMenu(b.dataset.id);return}if(b.dataset.action==='technical-guitar'){showTechnical(b.dataset.id);return}if(b.dataset.action==='reviews-guitar'||b.dataset.action==='reviews-string'){showReviews(b.dataset.action.split('-')[1],b.dataset.id);return}if(b.dataset.action==='rate-change'){showReviewEditor(b.dataset.id,b.dataset.reviewType,b.dataset.reviewId);return}if(b.dataset.action==='download-backup'||b.dataset.action==='restore-backup'){historyRead(b.dataset.id,b.dataset.action.split('-')[0]);return}if(b.hasAttribute('data-tech-toggle')){toggleGuitarTechnical(b);return}if(b.hasAttribute('data-note-toggle')){toggleGuitarDescription(b);return}if(b.dataset.picker){updatePicker(b.dataset.picker,b.dataset.value);return}if(b.dataset.page)go(b.dataset.page);if(b.dataset.go)go(b.dataset.go);if(b.hasAttribute('data-close'))$('editor').close();let a=b.dataset.action;if(!a)return;let [verb,type]=a.split('-');if(verb==='new'||verb==='edit')openEditor(type,b.dataset.id);if(verb==='delete')remove(type,b.dataset.id);if(verb==='maintenance'){go('guitars');updatePicker('maintenanceGuitars',b.dataset.id);$('maintenanceGuitarsTiles').scrollIntoView({block:'center',behavior:'smooth'})}});
 for(const [id,key] of [['appearanceTheme','theme'],['appearanceAccent','accent'],['appearanceSize','cardSize']])$(id).addEventListener('change',()=>{let value=$(id).value;commit(s=>{delete s.settings[key];Object.assign(s.settings,appearanceExtras({[key]:value}))})});$('appearanceReset').onclick=()=>commit(s=>{for(const k of Object.keys(APPEARANCE))delete s.settings[k]});
 for(let key of ['guitarSort','stringSort'])$(key).addEventListener('change',()=>{let value=$(key).value;if(SORT_MODES.includes(value))commit(s=>s.settings[key]=value)});
-for(let id of ['maintenanceHome','maintenanceGuitars'])$(id).addEventListener('change',()=>maintenance(id));$('guitarSearch').addEventListener('input',renderGuitars);window.addEventListener('resize',syncGuitarLayouts);$('stringSearch').addEventListener('input',renderStrings);$('changeSearch').addEventListener('input',renderChanges);$('changeFilter').addEventListener('change',renderChanges);
+$('maintenanceHome').addEventListener('change',renderServiceList);$('openHistory').onclick=openHistory;for(let id of ['maintenanceGuitars'])$(id).addEventListener('change',()=>maintenance(id));$('guitarSearch').addEventListener('input',renderGuitars);window.addEventListener('resize',syncGuitarLayouts);$('stringSearch').addEventListener('input',renderStrings);$('changeSearch').addEventListener('input',renderChanges);$('changeFilter').addEventListener('change',renderChanges);
 function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('exportBackup').onclick=()=>{if(damaged)return;let n=storageCopy(state);n.metadata={...state.metadata};n.metadata.dataBackup=new Date().toISOString();download(new Blob([JSON.stringify(n,null,2)],{type:'application/json'}),'backup-totale.json');if(!blocked&&save(n,true)){render();notify('Download del backup avviato.')}};
 $('importBackup').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let base=diskRaw,gen=cloudGeneration,rev=cloudRemote?.rev;
@@ -928,11 +1077,11 @@ if(f.size>32*1024*1024)throw Error('Il file supera 32 MiB.');
 const n=normalized(JSON.parse(await f.text()));
 if(base!==diskRaw||gen!==cloudGeneration||rev!==cloudRemote?.rev||cloudBusy||historyBusy||cloudConflict)throw Error('Archivio cambiato, in conflitto o in aggiornamento. Riprova dopo la sincronizzazione.');
 const external=[...n.chitarre,...n.corde,...n.cambi].some(x=>[x.foto,x.fotoChitarra,x.fotoCorda].some(v=>/^https?:/i.test(v||'')));
-if(!confirm((external?'Il backup contiene foto esterne. Aprendole, i siti che le ospitano riceveranno il tuo indirizzo IP. Importa solo file di provenienza sicura. ':'')+'Importare '+n.chitarre.length+' chitarre, '+n.corde.length+' mute e '+n.cambi.length+' cambi? Il backup sostituirà l’archivio attuale e, se collegato, verrà sincronizzato anche nel cloud.'))return;n.metadata.dataBackup=n.metadata.dataBackup||new Date().toISOString();if(save(n,false,true)){render();notify('Backup importato.')}}catch(err){notify('Importazione non riuscita: '+err.message)}};
-$('clearData').onclick=()=>{if(confirm('Eliminare definitivamente tutte le chitarre, corde e cambi? Se il cloud contiene dati, dovrai confermare in Impostazioni quale copia usare. Esporta prima un backup.')){if(save(blank())){render();notify('Archivio locale svuotato. Controlla la sincronizzazione in Impostazioni.')}}};
+if(!confirm((external?'Il backup contiene foto esterne. Aprendole, i siti che le ospitano riceveranno il tuo indirizzo IP. Importa solo file di provenienza sicura. ':'')+'Importare '+n.chitarre.length+' chitarre, '+n.corde.length+' mute e '+n.cambi.length+' registrazioni? Il backup sostituirà l’archivio attuale e, se collegato, verrà sincronizzato anche nel cloud.'))return;n.metadata.dataBackup=n.metadata.dataBackup||new Date().toISOString();if(save(n,false,true)){render();notify('Backup importato.')}}catch(err){notify('Importazione non riuscita: '+err.message)}};
+$('clearData').onclick=()=>{if(confirm('Eliminare definitivamente tutte le chitarre, le mute e le registrazioni? Se il cloud contiene dati, dovrai confermare in Impostazioni quale copia usare. Esporta prima un backup.')){if(save(blank())){render();notify('Archivio locale svuotato. Controlla la sincronizzazione in Impostazioni.')}}};
 function updateLegend(){let w=Number($('warnDays').value),l=Number($('lateDays').value);let valid=Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w;$('legendGreen').textContent=valid?'0–'+w+' giorni':'—';$('legendYellow').textContent=valid?(w+1)+'–'+l+' giorni':'—';$('legendRed').textContent=valid?'Oltre '+l+' giorni':'—'}
 $('warnDays').addEventListener('input',updateLegend);$('lateDays').addEventListener('input',updateLegend);
-$('saveThreshold').onclick=()=>{let w=Number($('warnDays').value),l=Number($('lateDays').value),r=Number($('recentCount').value),c=$('showClock').checked;if(!Number.isInteger(w)||!Number.isInteger(l)||w<1||l<=w||![4,6,8,10].includes(r)){notify('Inserisci soglie valide: la seconda deve essere maggiore della prima.');return}if(commit(s=>s.settings={...s.settings,warn:w,late:l,recent:r,clock:c}))notify('Impostazioni salvate.')};
+$('saveThreshold').onclick=()=>{let w=Number($('warnDays').value),l=Number($('lateDays').value),c=$('showClock').checked;if(!Number.isInteger(w)||!Number.isInteger(l)||w<1||l<=w){notify('Inserisci soglie valide: la seconda deve essere maggiore della prima.');return}if(commit(s=>s.settings={...s.settings,warn:w,late:l,clock:c}))notify('Impostazioni salvate.')};
 $('resetSettings').onclick=()=>{if(confirm('Ripristinare le sole preferenze? Chitarre, corde e cambi saranno conservati.')){if(commit(s=>s.settings=blank().settings))notify('Preferenze ripristinate.')}};
 // Vector PDF in WinAnsi. All streams are ASCII with escaped non-ASCII bytes.
 function pdfBytes(){
@@ -1036,7 +1185,7 @@ function cloudRender(){
  $('cloudConfigBox').hidden=configured&&!cloudConfigOpen;$('cloudEditConfig').hidden=!configured;
  $('cloudLoginBox').hidden=!configured||!!cloudUser;$('cloudAccountBox').hidden=!cloudUser;
  $('cloudChoice').hidden=!(cloudUser&&cloudReady&&cloudConnected&&(!linked||cloudConflict));
- $('cloudChoiceHint').textContent=cloudRemote?'Il cloud contiene '+cloudRemote.archive.chitarre.length+' chitarre, '+cloudRemote.archive.corde.length+' mute e '+cloudRemote.archive.cambi.length+' cambi. Conserva un backup prima di sostituire una delle copie.':'Il cloud non contiene ancora un archivio. Carica i dati da questo dispositivo.';
+ $('cloudChoiceHint').textContent=cloudRemote?'Il cloud contiene '+cloudRemote.archive.chitarre.length+' chitarre, '+cloudRemote.archive.corde.length+' mute e '+cloudRemote.archive.cambi.length+' registrazioni. Conserva un backup prima di sostituire una delle copie.':'Il cloud non contiene ancora un archivio. Carica i dati da questo dispositivo.';
  $('cloudUseRemote').hidden=!cloudRemote;$('cloudUseRemote').disabled=cloudBusy||!cloudConnected;$('cloudUseLocal').disabled=damaged||cloudBusy||!cloudConnected;
  $('cloudDownload').hidden=!cloudRemote;$('cloudDownload').disabled=cloudBusy;
  $('cloudUseLocal').textContent=cloudRemote?'Usa archivio di questo dispositivo':'Carica archivio locale';
@@ -1154,7 +1303,7 @@ function historyRender(){
  $('historyStatus').className='cloud-status '+(historyProblem?'cloud-bad':active&&historyReady&&dates.length?'cloud-good':'');
  const can=active&&cloudConnected&&historyReady&&!historyBusy&&!cloudBusy;
  $('historyRefresh').disabled=!active||!cloudConnected||historyBusy||cloudBusy;
- $('historyList').innerHTML=dates.slice(0,7).map(d=>{let v=historyIndex[d];return '<div class="history-row"><div><strong>'+fmt(d)+'</strong><div class="history-counts">'+Number(v.guitars||0)+' chitarre · '+Number(v.strings||0)+' mute · '+Number(v.changes||0)+' cambi</div></div><div class="inline"><button type="button" class="iconbtn" data-action="download-backup" data-id="'+d+'" '+(can?'':'disabled')+'>Scarica JSON</button><button type="button" class="secondary" data-action="restore-backup" data-id="'+d+'" '+(can&&aligned()?'':'disabled')+'>Ripristina</button></div></div>'}).join('')
+ $('historyList').innerHTML=dates.slice(0,7).map(d=>{let v=historyIndex[d];return '<div class="history-row"><div><strong>'+fmt(d)+'</strong><div class="history-counts">'+Number(v.guitars||0)+' chitarre · '+Number(v.strings||0)+' mute · '+Number(v.changes||0)+' registrazioni</div></div><div class="inline"><button type="button" class="iconbtn" data-action="download-backup" data-id="'+d+'" '+(can?'':'disabled')+'>Scarica JSON</button><button type="button" class="secondary" data-action="restore-backup" data-id="'+d+'" '+(can&&aligned()?'':'disabled')+'>Ripristina</button></div></div>'}).join('')
 }
 function historyAttach(){
  if(historyStop)try{historyStop()}catch(e){}historyStop=null;historyReady=false;historyProblem='';historyAttempt=0;

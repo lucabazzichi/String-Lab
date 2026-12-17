@@ -1,40 +1,50 @@
-STRINGLAB 1.6.1 | 17 dicembre 2026
-Grafici, periodi, categorie e schede tecniche
+STRINGLAB 1.7.0 | 17 dicembre 2026
+Manutenzioni, schede tecniche e scelta delle corde
 
-AGGIORNAMENTO DA 1.5.6 O 1.6.0
-Se i dati sono corretti, salva un JSON e attendi lo stato Sincronizzato.
-Chiudi le vecchie schede su tutti i dispositivi prima dell'aggiornamento.
-Estrai lo ZIP e carica i 17 file nella radice di String-Lab su GitHub.
-Prima di modificare i dati controlla che ogni dispositivo mostri 1.6.1.
-Una versione precedente potrebbe ignorare e rimuovere i nuovi campi.
-Restano le chiavi dell'archivio e la configurazione Firebase esistenti.
-Non è necessario cambiare le regole 1.5.0 già configurate. Il file
-database.rules.json è il modello con segnaposto. Non applicarlo alla console
-al posto delle tue regole personalizzate. Tieni i backup fuori da GitHub.
+AGGIORNAMENTO DALLA 1.6.1
+1. Verifica che il tuo archivio sia completo ed esporta un backup JSON.
+   Conservalo fuori da GitHub. Se usi il cloud attendi lo stato Sincronizzato.
+2. Chiudi le vecchie schede su tutti i dispositivi. Estrai lo ZIP e carica
+   i 17 file nella radice di String-Lab, mantenendo lo stesso indirizzo.
+3. Prima di modificare i dati verifica che ogni dispositivo mostri 1.7.0.
+   Le versioni precedenti potrebbero ignorare i nuovi campi o non riconoscere
+   le manutenzioni senza cambio. Controlla l'archivio prima di salvare.
+4. Restano le chiavi locali e la configurazione Firebase esistenti.
+   Mantieni le regole personalizzate già configurate. database.rules.json
+   è un modello con segnaposto. Lascia i dati personali fuori dal repository.
+   L'anteprima separata usa dati fittizi e si azzera quando ricarichi la pagina.
 
-COME USARE LE NOVITÀ
-• Panoramica. Il selettore accanto a Cambi corde totali aggiorna il totale
-  e i due grafici. Puoi cambiare il periodo anche dal singolo grafico.
-  All time comprende lo storico fino a oggi. Gli altri intervalli includono
-  entrambi gli estremi e rispettano la durata dei mesi. Le date future
-  rimangono in cronologia. Alla riapertura il periodo torna ad All time.
-• Nel grafico ad anello la percentuale è sul totale dei cambi. Nel grafico
-  delle mute è sul totale della singola chitarra. I nomi lunghi vanno a capo.
-  Il filtro per chitarra e la ricerca nella cronologia si applicano anche al
-  grafico delle mute e al relativo PDF. Il periodo non nasconde righe storiche.
-• Cambi corde. Tocca i tre puntini accanto alla valutazione per aprire i
-  comandi Modifica cambio ed Elimina cambio. Per eliminare serve conferma.
-• Chitarre. Seleziona Elettrica o Acustica da Modifica o Scheda tecnica.
-  Il Top è obbligatorio per le acustiche e facoltativo per le elettriche.
-  Le vecchie acustiche senza Top restano leggibili e mostrano “Da completare”.
-  Completa il campo al prossimo salvataggio della chitarra. Se scegli
-  Acustica compaiono forma della cassa, fondo, fasce, incatenatura, cutaway,
-  selletta, pickup e preamplificatore. Passando da una tipologia all'altra
-  i campi specifici nascosti vengono conservati.
-• Corde. Assegna la categoria Elettrica, Acustica o Nylon. I filtri si
-  combinano con la ricerca. Puoi comunque usare qualsiasi muta nei cambi.
-• I record già esistenti restano Da classificare finché non scegli il tipo.
-  Il file di anteprima con dati fittizi è separato e non va caricato online.
+CHITARRE E CORDE
+• In Chitarre assegna il tipo da Modifica o dalla Scheda tecnica.
+  In Corde assegna una categoria a ogni muta. Per registrare un cambio,
+  seleziona prima la chitarra. Vedrai solo i modelli compatibili.
+  Elettrica → Elettrica
+  Acustica → Acustica
+  Classica → Nylon
+• Se mancano modelli, controlla le voci Da classificare o aggiungi una muta.
+  L'ultima muta compatibile usata entro la data scelta viene proposta
+  automaticamente. Puoi cambiarla. Nei vecchi cambi puoi mantenere la muta
+  originale anche se è stata archiviata o riclassificata.
+• Top è facoltativo e si trova solo nella Scheda tecnica. Le acustiche e
+  le classiche hanno l'opzione Non presente per Cutaway e Preamplificazione.
+  Come per i pickup, salvando con la casella spuntata si rimuove il testo
+  di quel campo. Togli la spunta per poterlo compilare di nuovo.
+
+PANORAMICA E CRONOLOGIA
+• Registra permette di scegliere Cambio corde, Solo manutenzione o Entrambi.
+  Solo manutenzione lascia invariati i cambi, i grafici e i giorni della muta.
+  Entrambi crea una sola registrazione, visibile nei due filtri dello storico.
+• Il vecchio campo univa note e manutenzioni. I cambi precedenti con testo
+  sono visibili anche fra le manutenzioni. Per conservare una semplice nota,
+  apri i tre puntini, scegli Modifica, poi Cambio corde e Salva.
+• La Panoramica mostra le ultime cinque manutenzioni fino a oggi. Puoi
+  scegliere una chitarra e aprire la cronologia completa dello strumento.
+• Il totale dei cambi è indipendente dai grafici. Il periodo dei due grafici
+  è condiviso e riguarda solo i cambi fino a oggi. I filtri rapidi per tipo
+  agiscono sull'elenco. La ricerca e la chitarra selezionata filtrano anche
+  il grafico delle mute e il suo PDF. Le date future restano nello storico.
+• In Impostazioni, Backup e ripristino e Archivio e dati sono affiancati
+  sugli schermi ampi. I backup riportano il numero di registrazioni totali.
 
 SE PROVIENI DALLA 1.5.5 O DA VERSIONI PRECEDENTI
 1. Se la versione 1.5.5 mostra i dati attesi, esporta un JSON e conservalo
@@ -43,7 +53,7 @@ SE PROVIENI DALLA 1.5.5 O DA VERSIONI PRECEDENTI
    Chiudi la vecchia versione. Conserva gli eventuali backup già scaricati.
 2. Chiudi le vecchie schede su tutti i dispositivi. Estrai lo ZIP e carica
    i file nella radice di String-Lab. Mantieni lo stesso indirizzo del sito.
-3. Controlla che l'intestazione mostri 1.5.6. Inizia da un solo dispositivo.
+3. Controlla che l'intestazione mostri 1.7.0. Inizia da un solo dispositivo.
    Verifica chitarre, mute e cambi prima di modificare o sincronizzare.
 4. Le regole personalizzate 1.5.0 restano compatibili. Se sono già attive,
    non ripubblicarle. database.rules.json è solo il modello con segnaposto.
