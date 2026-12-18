@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-B37/uroah50DNWgeXjeTDKk9r1dW433rXAnqQFf3cOg=' https://www.gstatic.com/firebasejs/13.5.1/ https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://www.gstatic.com; frame-src 'self' https://*.firebaseapp.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-HwFL62sFmsCxhVZJPTyD6JsVKjTwaxxMA7Qqf+5ybIE=' https://www.gstatic.com/firebasejs/13.5.1/ https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://www.gstatic.com; frame-src 'self' https://*.firebaseapp.com;">
 <title>StringLab · Registro strumenti</title>
 <meta name="theme-color" content="#211f1d"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StringLab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -464,20 +464,11 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 .photo[role=button],.status-thumb[role=button]{cursor:zoom-in}
 #viewer{width:min(920px,95vw);padding:16px}#viewer h2{overflow-wrap:anywhere;font-size:1rem}#largePhoto{display:block;width:100%;max-height:73dvh;object-fit:contain}
 @media(prefers-reduced-motion:no-preference){.page.active{animation:sl-fade .13s ease-out}@keyframes sl-fade{from{opacity:.7}to{opacity:1}}}
-.g-tools{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
-.tech-link{color:var(--accent);font-weight:600;background:none;border:0;padding:9px 0;min-height:40px;text-align:left}
-.tech-link span{font-size:1.2em;margin-left:4px}
+.g-tools{min-width:0}
 .fav-field{grid-column:1/-1;min-width:0}
 .fav-field small{display:block;margin-top:5px}
-.fav-line{overflow-wrap:anywhere;margin:7px 0 2px;font-size:.875rem}
-.fav-line span,.mod-track time{color:var(--accent)}
-.log-intro{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
-.log-intro strong,.mod-track li{overflow-wrap:anywhere}
-.mod-track{padding-left:12px;list-style:none}
-.mod-track li{position:relative;padding:0 0 14px 20px;border-left:1px solid var(--line)}
-.mod-track li:before{content:'';position:absolute;left:-5px;top:6px;width:9px;height:9px;background:var(--accent);border-radius:100%}
-.mod-track h3{margin:4px 0}
-.mod-track p{white-space:pre-wrap;color:var(--muted);margin:5px 0}
+.fav-line{overflow-wrap:anywhere;margin:12px 0 2px;font-size:.875rem}
+.fav-line span{color:var(--accent)}
 #detailBody select,.compare-picks label,#modForm input{min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
 .compare-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 10px;text-align:center;align-items:stretch}
@@ -498,13 +489,11 @@ input,textarea,select{background:var(--input-bg)}dialog{background:var(--dialog-
 #pageTitle:focus{outline:none}
 @media(max-width:720px),(pointer:coarse){
  html body main :is(input,textarea,select),html body dialog :is(input,textarea,select),html body .period-control select,html body .sort-control select,html body .kind-box select,html body .cloud-section textarea{font-size:16px}
- .tech-link{min-height:44px}
 }
 @media(max-width:720px){
  .compare-picks{grid-template-columns:minmax(0,1fr)}
 
 
- .log-intro{align-items:flex-start;flex-direction:column}
  .cmp-name{font-size:12px;padding:7px 4px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -593,7 +582,7 @@ main:has(#strings.active,#guitars.active) .demo-info #demoSwitch{display:none}
 <aside><div class="brand"><div class="mark"><i></i><i></i><i></i><i></i><i></i></div><div>StringLab<small>STRUMENTI · CORDE · MANUTENZIONE</small></div></div>
 <nav aria-label="Navigazione"><button data-page="home" class="active" aria-current="page"><span class="navicon">⌂</span>Panoramica</button><button data-page="changes"><span class="navicon">↻</span>Cambi corde</button><button data-page="guitars"><span class="navicon">♫</span>Chitarre</button><button data-page="strings"><span class="navicon">≋</span>Corde</button><button type="button" data-page="settings" aria-label="Impostazioni"><span class="navicon" aria-hidden="true">⚙&#xFE0E;</span><span class="settings-nav-label">Impostazioni</span></button></nav>
 <div class="asidefoot"><strong id="cloudSide">● Archivio locale</strong><br><span id="cloudSideDetail">I dati restano nel browser.</span><br>Esporta periodicamente un backup.</div></aside>
-<main><header><div><div class="eyebrow">StringLab / Registro strumenti · 1.9.9</div><div class="title-line"><h1 tabindex="-1" id="pageTitle">Panoramica</h1></div><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
+<main><header><div><div class="eyebrow">StringLab / Registro strumenti · 1.10.0</div><div class="title-line"><h1 tabindex="-1" id="pageTitle">Panoramica</h1></div><p class="muted" id="pageSubtitle">Tieni sotto controllo le tue chitarre.</p></div><div class="clock" id="clock"></div></header>
 <div id="storageGuard" class="panel" role="alert" hidden>
  <h2>Archivio in sola lettura</h2><p id="storageText"></p>
  <div class="inline"><button class="btn" id="storageRaw" hidden>Scarica file originale</button><button class="secondary" id="storageReload" hidden>Ricarica pagina</button><button class="secondary" data-go="settings">Impostazioni</button></div>
@@ -901,6 +890,15 @@ function guitarLog(g){
  if(typeof g?.preferita==='string'&&g.preferita)info.preferita=g.preferita;
  return info
 }
+// 1.10.0: le vecchie "Modifiche tecniche" diventano manutenzioni in Cambi corde.
+function legacyMods(g){
+ if(!Array.isArray(g?.modifiche))return [];
+ return g.modifiche.filter(x=>x&&goodDate(x.data)&&(String(x.parte||'').trim()||String(x.dopo||'').trim())).map(x=>{
+  const parte=String(x.parte||'').trim(),prima=String(x.prima||'').trim(),dopo=String(x.dopo||'').trim(),note=String(x.note||'').trim();
+  const change=(prima?prima+' → ':'')+dopo;
+  return {id:typeof x.id==='string'?x.id:'',data:x.data,intervento:(parte&&change?parte+': '+change:parte||change)+(note?'\n'+note:'')}
+ })
+}
 function cleanFavorites(a){
  const sets=new Map(a.corde.map(s=>[s.id,s]));
  for(const g of a.chitarre){const extra=guitarLog(g);delete g.preferita;delete g.modifiche;if(extra.preferita&&!fits(g,sets.get(extra.preferita)))delete extra.preferita;Object.assign(g,extra)}
@@ -913,7 +911,7 @@ function favoriteField(g){
 }
 function guitarTools(g){
  const f=favorite(g);
- return f?'<div class="g-tools"><div class="fav-line"><span aria-hidden="true">★</span> Preferita · '+esc(f.marca)+'</div></div>':''
+ return '<div class="g-tools">'+(f?'<div class="fav-line"><span aria-hidden="true">★</span> Preferita · '+esc(f.marca)+'</div>':'')+'</div>'
 }
 function openComparison(id){
  if(state.corde.length<2){renderDetail('Confronta mute',empty('Registra almeno due mute in Corde per confrontarle.'));return}
@@ -1095,14 +1093,12 @@ function showTechnical(id){
  const t=g.tecnica||{},i=g.intervalli||{};
  const defs=new Map([...TECH_FIELDS.map(x=>x[0]==='fretType'?[...x,'Es. Medium Jumbo, Jumbo, Vintage']:x),...electricFields].map(x=>[x[0],x]));
  const one=key=>key==='tuning'?tuningField(t.tuning):key==='favorite'?'<div class="fav-field" id="favoriteBox">'+favoriteField(g)+'</div>':key==='body'?'<div id="bodyField">'+techInputs([defs.get(key)],t)+'</div>':techInputs([defs.get(key)],t);
+ const groups=TECH_GROUPS.map(([title,keys])=>'<div class="detail-section"><h3>'+title+'</h3><div class="tech-grid">'+keys.map(one).join('')+'</div></div>').join('');
  const optionRows=fields=>fields.map(([key,label,hint])=>'<div class="pickup-row"><div class="pickup-model">'+field(label,input('tech_'+key,t[key]||'','text','maxlength="200" placeholder="'+esc(hint||'Marca e modello')+'"'+(t[key+'Absent']?' disabled':'')))+'</div><label class="pickup-absent"><input type="checkbox" name="tech_'+key+'Absent" data-pickup-absent '+(t[key+'Absent']?'checked':'')+'><span>Non presente</span></label></div>').join('');
- const caseSpec='<div class="detail-section" id="acousticCaseSpec"><h3>Cassa</h3><div class="tech-grid">'+techInputs(acousticFields.filter(([k])=>!['cutaway','electronics'].includes(k)),t)+'</div><div class="pickup-grid acoustic-options">'+optionRows(acousticOptions.filter(([k])=>k==='cutaway'))+'</div></div>';
- const ampSpec='<div class="detail-section" id="acousticAmpSpec"><h3>Amplificazione</h3><div class="pickup-grid acoustic-options">'+optionRows(acousticOptions.filter(([k])=>k==='electronics'))+'</div></div>';
- const groups=TECH_GROUPS.map(([title,keys])=>'<div class="detail-section"><h3>'+title+'</h3><div class="tech-grid">'+keys.map(one).join('')+'</div></div>'+(title==='Legni'?caseSpec:'')+(title==='Corde e accordatura'?ampSpec:'')).join('');
  const legacy=t.pickups?'<details class="legacy-tech"><summary>Dati della scheda precedente</summary><p class="notice">Questi dati non vengono eliminati. Puoi trasferire i pickup nelle singole posizioni e cancellare le voci precedenti quando vuoi.</p><div class="tech-grid">'+(t.pickups?field('Pickup (voce precedente)',input('tech_pickups',t.pickups,'text','maxlength="200"')):'')+'</div></details>':'';
- renderDetail('Scheda tecnica · '+g.modello,'<form id="techForm">'+field('Tipo di chitarra',kindSelect('guitar',g.categoria))+groups+'<div class="detail-section" id="electricSpec"><h3>Pickup</h3><div class="pickup-grid">'+optionRows(PICKUP_FIELDS)+'</div></div>'+legacy+'<div class="detail-section"><h3>Intervalli cambio corde</h3><p class="notice">Lascia entrambi i campi vuoti per utilizzare le soglie generali ('+state.settings.warn+' / '+state.settings.late+' giorni).</p><div class="tech-grid">'+field('Attenzione (giorni)',input('warn',i.warn??'','number','min="1" max="3649" step="1" placeholder="'+state.settings.warn+'"'))+field('Sostituzione (giorni)',input('late',i.late??'','number','min="2" max="3650" step="1" placeholder="'+state.settings.late+'"'))+'</div></div><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button class="btn" type="submit">Salva scheda</button></div></form>');
+ renderDetail('Scheda tecnica · '+g.modello,'<form id="techForm">'+field('Tipo di chitarra',kindSelect('guitar',g.categoria))+groups+'<div class="detail-section" id="electricSpec"><h3>Pickup</h3><div class="pickup-grid">'+optionRows(PICKUP_FIELDS)+'</div></div><div class="detail-section" id="acousticSpec"><h3>Cassa e amplificazione</h3><div class="tech-grid">'+techInputs(acousticFields.filter(x=>!acousticOptions.includes(x)),t)+'</div><div class="pickup-grid acoustic-options">'+optionRows(acousticOptions)+'</div></div>'+legacy+'<div class="detail-section"><h3>Intervalli cambio corde</h3><p class="notice">Lascia entrambi i campi vuoti per utilizzare le soglie generali ('+state.settings.warn+' / '+state.settings.late+' giorni).</p><div class="tech-grid">'+field('Attenzione (giorni)',input('warn',i.warn??'','number','min="1" max="3649" step="1" placeholder="'+state.settings.warn+'"'))+field('Sostituzione (giorni)',input('late',i.late??'','number','min="2" max="3650" step="1" placeholder="'+state.settings.late+'"'))+'</div></div><div class="formactions"><button type="button" class="secondary" data-close-detail>Annulla</button><button class="btn" type="submit">Salva scheda</button></div></form>');
  
- const syncSpec=()=>{const acoustic=hollow($('techForm').elements.categoria.value);$('electricSpec').hidden=acoustic;$('bodyField').hidden=acoustic;$('acousticCaseSpec').hidden=!acoustic;$('acousticAmpSpec').hidden=!acoustic};
+ const syncSpec=()=>{const acoustic=hollow($('techForm').elements.categoria.value);$('electricSpec').hidden=acoustic;$('bodyField').hidden=acoustic;$('acousticSpec').hidden=!acoustic};
  syncSpec();setupTuning();markForm($('detailsDialog'));
  $('techForm').addEventListener('change',e=>{if(e.target.name==='categoria'){syncSpec();$('favoriteBox').innerHTML=favoriteField({...g,categoria:e.target.value})}if(e.target.hasAttribute('data-pickup-absent')){let model=e.target.closest('.pickup-row').querySelector('.pickup-model input');model.disabled=e.target.checked}});
  $('techForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),get=k=>String(fd.get(k)||'').trim(),w=get('warn'),l=get('late');if((w||l)&&(!w||!l||!Number.isInteger(Number(w))||!Number.isInteger(Number(l))||Number(w)<1||Number(l)<=Number(w)||Number(l)>3650)){notify('Inserisci entrambe le soglie; la sostituzione deve essere successiva all’attenzione.');return}if(commit(s=>{let item=s.chitarre.find(x=>x.id===id);if(!item)return;delete item.categoria;delete item.tecnica;delete item.intervalli;const tech=Object.fromEntries(TECH_STORE_KEYS.map(k=>[k,get('tech_'+k)]));for(const [k] of [...PICKUP_FIELDS,...acousticOptions]){tech[k]=get('tech_'+k);tech[k+'Absent']=fd.get('tech_'+k+'Absent')!==null}saveTuning(s,tech);item.preferita=get("favorite");Object.assign(item,techExtras({categoria:get('categoria'),tecnica:tech,intervalli:{warn:w,late:l}}))})){$('detailsDialog').close();notify('Scheda tecnica salvata.')}})
@@ -1143,7 +1139,7 @@ function normalized(raw){if(!raw||!['chitarre','corde','cambi'].every(k=>Array.i
   if(typeof c.intervento!=='string'||!c.intervento.trim())throw Error('Manutenzione senza descrizione.');
   if(c.tipo==='maintenance'&&(c.marca||c.stringId||c.valutazione||c.fotoCorda))throw Error('Manutenzione con dati di una muta. Controlla il backup.');
  }
- if(!c||typeof c!=='object'||typeof c.modello!=='string'||!c.modello.trim()||(isChange(c)&&(typeof c.marca!=='string'||!c.marca.trim()))||!goodDate(c.data))throw Error('Cambio non valido nel backup.');const g=strs(c.guitarId)?s.chitarre.find(x=>x.id===strs(c.guitarId)):s.chitarre.find(x=>x.modello===c.modello), st=!isChange(c)?null:strs(c.stringId)?s.corde.find(x=>x.id===strs(c.stringId)):s.corde.find(x=>x.marca===c.marca);s.cambi.push({id:id(c),guitarId:g?.id||strs(c.guitarId),stringId:st?.id||strs(c.stringId),modello:strs(c.modello),marca:strs(c.marca),intervento:strs(c.intervento),data:c.data,fotoChitarra:c.fotoChitarra===undefined?(g?.foto||''):safePhoto(c.fotoChitarra),fotoCorda:c.fotoCorda===undefined?(st?.foto||''):safePhoto(c.fotoCorda),...(c.tipo?{tipo:c.tipo}:{}),...(isChange(c)&&c.taken===true?{taken:true}:{})});const old=isChange(c)&&st?ratingExtras(c).valutazione:null;if(old){if(!legacy.has(st.id))legacy.set(st.id,[]);legacy.get(st.id).push({r:old,d:c.data})}}for(const st of s.corde)if(!st.valutazione&&legacy.has(st.id))Object.assign(st,mergeRatings(legacy.get(st.id)));if(typeof raw.metadata?.dataBackup==='string'&&raw.metadata.dataBackup&&!isNaN(Date.parse(raw.metadata.dataBackup)))s.metadata.dataBackup=raw.metadata.dataBackup;let w=Number(raw.settings?.warn),l=Number(raw.settings?.late);if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w)s.settings={...s.settings,warn:w,late:l};let recent=Number(raw.settings?.recent);if([4,6,8,10].includes(recent))s.settings.recent=recent;if(typeof raw.settings?.clock==='boolean')s.settings.clock=raw.settings.clock;for(let key of ['guitarSort','stringSort'])if(SORT_MODES.includes(raw.settings?.[key]))s.settings[key]=raw.settings[key];Object.assign(s.settings,appearanceExtras(raw.settings));if(raw.settings?.guitarSort==='manual')s.settings.guitarSort='manual';
+ if(!c||typeof c!=='object'||typeof c.modello!=='string'||!c.modello.trim()||(isChange(c)&&(typeof c.marca!=='string'||!c.marca.trim()))||!goodDate(c.data))throw Error('Cambio non valido nel backup.');const g=strs(c.guitarId)?s.chitarre.find(x=>x.id===strs(c.guitarId)):s.chitarre.find(x=>x.modello===c.modello), st=!isChange(c)?null:strs(c.stringId)?s.corde.find(x=>x.id===strs(c.stringId)):s.corde.find(x=>x.marca===c.marca);s.cambi.push({id:id(c),guitarId:g?.id||strs(c.guitarId),stringId:st?.id||strs(c.stringId),modello:strs(c.modello),marca:strs(c.marca),intervento:strs(c.intervento),data:c.data,fotoChitarra:c.fotoChitarra===undefined?(g?.foto||''):safePhoto(c.fotoChitarra),fotoCorda:c.fotoCorda===undefined?(st?.foto||''):safePhoto(c.fotoCorda),...(c.tipo?{tipo:c.tipo}:{}),...(isChange(c)&&c.taken===true?{taken:true}:{})});const old=isChange(c)&&st?ratingExtras(c).valutazione:null;if(old){if(!legacy.has(st.id))legacy.set(st.id,[]);legacy.get(st.id).push({r:old,d:c.data})}}raw.chitarre.forEach((g,i)=>{const t=s.chitarre[i];for(const m of legacyMods(g))s.cambi.push({id:m.id&&m.id!=='__archived'&&!seen.has(m.id)?(seen.add(m.id),m.id):uid(),guitarId:t.id,stringId:'',modello:t.modello,marca:'',intervento:m.intervento,data:m.data,fotoChitarra:t.foto,fotoCorda:'',tipo:'maintenance'})});for(const st of s.corde)if(!st.valutazione&&legacy.has(st.id))Object.assign(st,mergeRatings(legacy.get(st.id)));if(typeof raw.metadata?.dataBackup==='string'&&raw.metadata.dataBackup&&!isNaN(Date.parse(raw.metadata.dataBackup)))s.metadata.dataBackup=raw.metadata.dataBackup;let w=Number(raw.settings?.warn),l=Number(raw.settings?.late);if(Number.isInteger(w)&&Number.isInteger(l)&&w>0&&l>w)s.settings={...s.settings,warn:w,late:l};let recent=Number(raw.settings?.recent);if([4,6,8,10].includes(recent))s.settings.recent=recent;if(typeof raw.settings?.clock==='boolean')s.settings.clock=raw.settings.clock;for(let key of ['guitarSort','stringSort'])if(SORT_MODES.includes(raw.settings?.[key]))s.settings[key]=raw.settings[key];Object.assign(s.settings,appearanceExtras(raw.settings));if(raw.settings?.guitarSort==='manual')s.settings.guitarSort='manual';
  if(Array.isArray(raw.tunings)){const saved=userTunings(raw.tunings);if(saved.length)s.tunings=saved}
  return cleanFavorites(s)}
 function storageCopy(next){let gs=new Map(next.chitarre.map(g=>[g.id,g.foto])),ss=new Map(next.corde.map(c=>[c.id,c.foto]));return {...next,cambi:next.cambi.map(c=>{let v={...c};if(c.fotoChitarra&&c.fotoChitarra===gs.get(c.guitarId))delete v.fotoChitarra;if(c.fotoCorda&&c.fotoCorda===ss.get(c.stringId))delete v.fotoCorda;return v})}}
@@ -1471,20 +1467,17 @@ function guitarTechnicalCard(g,index=0){
  const addItem=item=>{if(item){pending.push(item);if(pending.length===2)flush()}};
  const add=(label,value,absent=false)=>addItem(spec(label,value,absent));
  const labels=new Map([...TECH_FIELDS,...electricFields,...acousticFields].map(x=>[x[0],x[1]]));
- for(const key of [...CARD_ORDER,...(hollow(g.categoria)?acousticFields.map(x=>x[0]).filter(k=>k!=='electronics'):[])]){
-  // I separatori organizzano l'ordine dei campi, ma non devono creare righe vuote:
-  // i valori compilati scorrono in una griglia continua a due colonne.
-  if(key==='|')continue;
+ for(const key of [...CARD_ORDER,...(hollow(g.categoria)?acousticFields.map(x=>x[0]):[])]){
+  if(key==='|'){flush();continue}
   if(key==='body'&&hollow(g.categoria))continue;
   const label=labels.get(key);
-  if(key==='frets'){addItem(spec(label,t.frets));addItem(spec('Tipo di tasti',t.fretType));continue}
+  if(key==='frets'){const count=spec(label,t.frets),type=spec('Tipo di tasti',t.fretType);if(count&&type){flush();rows.push('<div class="guitar-tech-row guitar-tech-pair">'+count+type+'</div>')}else addItem(count||type);continue}
   if(key==='fretType')continue;
   if(t[key+'Absent'])add(label,'Non presente',true);else add(label,t[key]);
  }
  if(!hollow(g.categoria))for(const [key,label] of PICKUP_FIELDS){const absent=t[key+'Absent']===true;add(label,absent?'Non presente':t[key],absent)}
  // Preserve visibility of any data entered with earlier releases.
  add('Pickup (voce precedente)',t.pickups);add('Accordatura',t.tuning);
- if(hollow(g.categoria))add(labels.get('electronics'),t.electronics,t.electronicsAbsent===true);
  if(g.intervalli){add('Attenzione corde',g.intervalli.warn+' giorni');add('Sostituzione corde',g.intervalli.late+' giorni')}
  flush();
  return '<section class="guitar-tech-card"><div class="guitar-tech-head"><h3>Scheda tecnica</h3><button type="button" class="guitar-tech-edit" data-action="technical-guitar" data-id="'+esc(g.id)+'" aria-label="Modifica scheda tecnica di '+esc(g.modello)+'"><span aria-hidden="true">✎</span> Modifica</button></div>'+(rows.length?'<div class="guitar-tech-grid'+(rows.length>3?' more-rows':'')+'" id="guitar-tech-'+index+'">'+rows.join('')+'</div><button type="button" class="note-toggle guitar-tech-toggle" data-tech-toggle aria-controls="guitar-tech-'+index+'" aria-expanded="false" aria-label="Mostra altro della scheda tecnica"'+(rows.length>3?'':' hidden')+'>Mostra altro</button>':'<p class="guitar-tech-empty">Nessun dato tecnico registrato.</p>')+'</section>'
@@ -1569,7 +1562,7 @@ async function remove(type,id){
  const entry=type==='change',instrument=type==='guitar';
  const title=entry?'Eliminare questa registrazione?':instrument?'Eliminare la chitarra?':'Eliminare la muta?';
  const subject=entry?[gname(item),isChange(item)?sname(item):'',recordName(item)+' · '+fmt(item.data),isService(item)?item.intervento:'']:[instrument?item.modello:item.marca,types[type][item.categoria]];
- const message=entry?(isChange(item)&&isService(item)?'Il cambio e la manutenzione verranno rimossi insieme.':'La voce verrà rimossa dallo storico.'):(instrument?'':(state.chitarre.some(g=>g.preferita===id)?'La muta verrà rimossa anche dalle preferite. ':'')+(item.valutazione?'Verrà eliminata anche la sua valutazione. ':'') )+'I cambi e le manutenzioni già registrati resteranno nello storico.';
+ const message=entry?(isChange(item)&&isService(item)?'Il cambio e la manutenzione verranno rimossi insieme.':'La voce verrà rimossa dallo storico.'):(!instrument?(state.chitarre.some(g=>g.preferita===id)?'La muta verrà rimossa anche dalle preferite. ':'')+(item.valutazione?'Verrà eliminata anche la sua valutazione. ':''):'')+'I cambi e le manutenzioni già registrati resteranno nello storico.';
  if(!await ask({title,subject,message:message+(entry&&item.taken&&tracked(string(item))?' Una muta tornerà nelle scorte.':''),menu:entry,action:'Elimina',danger:true,icon:'trash'}))return;
  if(commit(s=>{if(entry)returnSet(s,item);s[key]=s[key].filter(x=>x.id!==id)}))notify(entry?'Registrazione eliminata.':instrument?'Chitarra eliminata.':'Muta eliminata.')
 }
